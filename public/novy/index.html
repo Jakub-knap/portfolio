@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jakub Knap – aplikácie a weby na mieru pre malé firmy</title>
-<meta name="description" content="Weby, mobilné aplikácie a interné systémy na mieru pre malé firmy zo Slovenska a Česka. Čo dnes píšete na papier, budete mať v mobile.">
+<meta name="description" content="Weby, mobilné aplikácie a interné systémy na mieru pre malé firmy zo Slovenska a Česka. Pozrite si hotové projekty CNCdok, CampSync, KMG stav či DHZ Poplach.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B1633">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1633'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='30' fill='%236F9BFF'%3EJK%3C/text%3E%3C/svg%3E">
@@ -176,6 +176,57 @@ footer nav a { color: var(--soft); font-weight: 500; }
 .cf-fine { color: var(--muted); font-size: 12px; }
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--text); color: var(--night); font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 10px; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
 .toast[hidden] { display: none; }
+
+/* language switch */
+.lang { display: inline-flex; padding: 3px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line2); }
+.lang button { min-width: 38px; min-height: 38px; padding: 0 10px; border: 0; border-radius: 99px; background: transparent; color: var(--muted); font: 700 13px/1 var(--sans); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--text); color: var(--night); }
+.nav-r { gap: 12px; }
+@media (min-width: 700px) { .nav-r { gap: 28px; } }
+
+/* hero copy */
+.eyebrow { color: var(--chalk); font-weight: 600; font-size: 15px; margin-bottom: 16px; }
+.stats { display: flex; flex-wrap: wrap; gap: 18px 36px; margin: 36px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); }
+.stats div { display: flex; flex-direction: column; }
+.stats dt { font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -0.02em; }
+.stats dd { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+
+/* project meta + details */
+.pmeta .pst { color: var(--muted); }
+.pmeta .pstat { color: var(--soft); width: 100%; }
+.pmeta a { color: var(--accent); }
+.more { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: var(--text);
+  box-shadow: inset 0 0 0 1.5px var(--line2); font: 700 15px/1 var(--sans); cursor: pointer; }
+.more:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.more svg { width: 14px; height: 14px; transition: transform .2s; }
+.more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.more .m-close, .more[aria-expanded="true"] .m-open { display: none; }
+.more[aria-expanded="true"] .m-close { display: inline; }
+.pdet { display: grid; gap: 22px; padding: 6px 0 8px; }
+.pdet[hidden] { display: none; }
+.pdet h4 { margin: 0 0 6px; font: 400 26px/1 var(--hand); color: var(--chalk); }
+.pdet p { color: var(--soft); font-size: 15.5px; line-height: 1.6; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.tags li { padding: 5px 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line2); color: var(--soft); font-size: 13px; font-weight: 500; }
+@media (min-width: 1000px) {
+  .proj { grid-template-areas: "name slip desc meta" "det det det det"; row-gap: 0; }
+  .pmeta { gap: 3px; }
+  .pmeta .more { margin-top: 10px; }
+  .pdet { grid-area: det; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; padding: 30px 0 6px; }
+  .pdet .tags { grid-column: 1 / -1; }
+}
+
+/* about */
+.about { display: grid; gap: 32px; align-items: center; }
+.about .label { color: var(--chalk); font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+.about h2 { margin-bottom: 22px; }
+.about p.txt { color: var(--soft); font-size: 17px; line-height: 1.65; max-width: 640px; }
+.about p.txt + p.txt { margin-top: 14px; }
+.about img { width: min(260px, 70%); height: auto; justify-self: center; }
+@media (min-width: 1000px) { .about { grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; } .about img { width: 100%; } }
+
+.sec-sub { color: var(--muted); font-size: 16px; margin-top: 10px; }
+footer .made { color: var(--muted); margin-left: 10px; }
 </style>
 </head>
 <body>
@@ -183,132 +234,195 @@ footer nav a { color: var(--soft); font-weight: 500; }
 <header class="nav">
   <a class="brand" href="#">Jakub Knap</a>
   <nav class="nav-r" aria-label="Hlavná navigácia">
-    <a class="lnk" href="#projekty">Projekty</a>
-    <a class="lnk" href="#postup">Postup</a>
-    <a class="lnk" href="#kontakt">Kontakt</a>
-    <button type="button" class="btn btn-p js-form">Napíšte mi</button>
+    <a class="lnk" href="#projekty" data-cs="Projekty">Projekty</a>
+    <a class="lnk" href="#o-mne" data-cs="O mně">O mne</a>
+    <a class="lnk" href="#postup" data-cs="Postup">Postup</a>
+    <span class="lang" role="group" aria-label="Jazyk"><button type="button" id="b-sk" aria-pressed="true">SK</button><button type="button" id="b-cs" aria-pressed="false">CZ</button></span>
+    <button type="button" class="btn btn-p js-form" data-cs="Napište mi">Napíšte mi</button>
   </nav>
 </header>
 
 <main>
 <section class="hero">
   <div>
-    <h1>Čo dnes píšete na papier, budete mať v&nbsp;mobile.</h1>
-    <p class="lead">Robím weby, aplikácie a interné systémy pre malé firmy na Slovensku a&nbsp;v&nbsp;Česku. Dochádzku, ponuky, faktúry aj zákazky, ktoré dnes žijú v&nbsp;zošite alebo v&nbsp;Exceli.</p>
+    <p class="eyebrow" data-cs="Aplikace a weby na míru">Aplikácie a weby na mieru</p>
+    <h1 data-cs="Stavím aplikace, které lidé opravdu používají.">Staviam aplikácie, ktoré ľudia naozaj používajú.</h1>
+    <p class="lead" data-cs="Weby a aplikace pro malé firmy. Od nápadu přes design a&nbsp;vývoj až po spuštění, vše na jednom místě.">Weby a aplikácie pre malé firmy. Od nápadu cez dizajn a&nbsp;vývoj až po spustenie, všetko na jednom mieste.</p>
     <div class="btns">
-      <button type="button" class="btn btn-p js-form">Napíšte mi</button>
-      <a class="btn btn-s" href="#projekty">Pozrieť projekty</a>
+      <a class="btn btn-p" href="#projekty" data-cs="Podívat se na mou práci">Pozrieť moju prácu</a>
+      <button type="button" class="btn btn-s js-form" data-cs="Napište mi">Napíšte mi</button>
     </div>
+    <dl class="stats">
+      <div><dt>6</dt><dd data-cs="projektů v portfoliu">projektov v portfóliu</dd></div>
+      <div><dt>3</dt><dd data-cs="aplikace v Google Play">aplikácie v Google Play</dd></div>
+      <div><dt>1000+</dt><dd data-cs="nápadů na aplikace">nápadov na aplikácie</dd></div>
+    </dl>
   </div>
-  <figure class="scene" role="img" aria-label="Ilustrácia: ručne písaná dochádzka na papieri a tá istá dochádzka v mobilnej aplikácii" style="margin-top: 0; margin-bottom: 0">
+  <figure class="scene" role="img" aria-label="Ilustrácia: ručne písaná dochádzka na papieri a tá istá dochádzka v mobilnej aplikácii" data-cs-aria="Ilustrace: ručně psaná docházka na papíře a tatáž docházka v mobilní aplikaci" style="margin-top: 0; margin-bottom: 0">
     <div class="sheet" aria-hidden="true">
-      <b>Dochádzka, november</b>
+      <b data-cs="Docházka, listopad">Dochádzka, november</b>
       <span><span>Peter</span><span>6:50 – 15:30</span></span>
       <span><span>Marek</span><span>7:10 – 15:00</span></span>
       <span><span>Juraj</span><span>6:45 – ?</span></span>
       <span><span>Tomáš</span><span><s>7:00</s> 6:30 – 14:00</span></span>
-      <span><span>Ondro</span><span>chorý?</span></span>
-      <i>prepísať do Excelu v piatok!!</i>
+      <span><span>Ondro</span><span data-cs="nemocný?">chorý?</span></span>
+      <i data-cs="přepsat do Excelu v pátek!!">prepísať do Excelu v piatok!!</i>
     </div>
     <div class="phone" aria-hidden="true">
       <div class="screen">
-        <strong>Dochádzka</strong>
-        <small>Dnes na stavbe: 4 z 5</small>
+        <strong data-cs="Docházka">Dochádzka</strong>
+        <small data-cs="Dnes na stavbě: 4 z 5">Dnes na stavbe: 4 z 5</small>
         <span>Peter<em>6:50</em></span>
         <span>Marek<em>7:10</em></span>
         <span>Juraj<em>6:45</em></span>
         <span>Tomáš<em>6:30</em></span>
         <span>Ondro<em>PN</em></span>
-        <u>Zapísať príchod</u>
+        <u data-cs="Zapsat příchod">Zapísať príchod</u>
       </div>
     </div>
     <svg class="arrow" viewBox="0 0 150 110" aria-hidden="true"><path d="M8 70 C 40 10, 105 8, 132 52"></path><path d="M118 46 L134 56 L136 36"></path></svg>
-    <span class="note" aria-hidden="true">za pár sekúnd</span>
+    <span class="note" aria-hidden="true" data-cs="za pár vteřin">za pár sekúnd</span>
   </figure>
 </section>
 
 <section class="sec" id="projekty">
   <div class="sec-head">
-    <h2>Čo moje aplikácie nahradili</h2>
-    <p>Šesť hotových projektov. Pri každom je papier, Excel alebo chat, ktorý zmizol.</p>
+    <div>
+      <h2 data-cs="Moje aplikace">Moje aplikácie</h2>
+      <p class="sec-sub" data-cs="Každá aplikace je skutečný projekt pro skutečné lidi.">Každá aplikácia je skutočný projekt pre skutočných ľudí.</p>
+    </div>
+    <p data-cs="Na papírku je, jak to fungovalo předtím. Detail ukáže problém, řešení a výsledek.">Na papieriku je, ako to fungovalo predtým. Detail ukáže problém, riešenie a&nbsp;výsledok.</p>
   </div>
   <ul class="projects">
     <li class="proj">
-      <p class="slip"><span class="sr">Predtým: </span>výkresy v&nbsp;šanónoch, ceny v&nbsp;Exceli</p>
+      <p class="slip"><span class="sr" data-cs="Předtím:">Predtým:</span> <span data-cs="výkresy v&nbsp;šanonech, ceny v&nbsp;Excelu">výkresy v&nbsp;šanónoch, ceny v&nbsp;Exceli</span></p>
       <div class="pname"><img src="/novy/img/logo-cncdok.png" alt="" width="64" height="64"><h3>CNCdok</h3></div>
-      <p class="pdesc">Výkresy pre operátorov a riadenie zákaziek v&nbsp;CNC dielni, od príjmu po expedíciu.</p>
-      <p class="pmeta"><span>V prevádzke</span><a href="https://cncdok.sk">cncdok.sk</a><a href="https://play.google.com/store/apps/details?id=sk.cncdok.twa">Google Play</a></p>
+      <p class="pdesc" data-cs="Aplikace pro CNC dílny: databáze výkresů pro operátory a&nbsp;řešení na míru pro celou výrobu.">Aplikácia pre CNC dielne: databáza výkresov pre operátorov a&nbsp;riešenie na mieru pre celú výrobu.</p>
+      <div class="pmeta"><span class="pst" data-cs="V&nbsp;provozu">V&nbsp;prevádzke</span><span class="pstat" data-cs="14 technologií · 5 jazyků">14 technológií · 5 jazykov</span><a href="https://cncdok.sk">cncdok.sk</a><a href="https://play.google.com/store/apps/details?id=sk.cncdok.twa">Google Play</a>
+        <button type="button" class="more" aria-expanded="false" aria-controls="det-1"><span class="m-open" data-cs="Podívat se blíž">Pozrieť bližšie</span><span class="m-close" data-cs="Zavřít">Zavrieť</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="pdet" id="det-1" hidden>
+        <div><h4>Problém</h4><p data-cs="Výkresy se hledají v&nbsp;papírech, ceny počítá Excel a&nbsp;vedení neví, kdo co na kterém stroji udělal.">Výkresy sa hľadajú v&nbsp;papieroch, ceny počíta Excel a&nbsp;vedenie nevie, kto čo na ktorom stroji spravil.</p></div>
+        <div><h4 data-cs="Řešení">Riešenie</h4><p data-cs="Rozpis práce pro stroj, který dělník odškrtává přímo v&nbsp;PDF. Zakázka od příjmu po expedici, sklad, normy a&nbsp;výkon po dnech. Celá aplikace se přebarví na značku firmy.">Rozpis práce pre stroj, ktorý robotník odškrtáva priamo v&nbsp;PDF. Zákazka od príjmu po expedíciu, sklad, normy a&nbsp;výkon po dňoch. Celá aplikácia sa prefarbí na značku firmy.</p></div>
+        <div><h4 data-cs="Výsledek">Výsledok</h4><p data-cs="Zdarma plán Stroj, placené plány Dílna a&nbsp;Závod. Verze Závod vzniká s&nbsp;první skutečnou výrobní firmou. Přes 1 000 automatických testů.">Zadarmo plán Stroj, platené plány Dielňa a&nbsp;Závod. Verzia Závod vzniká s&nbsp;prvou reálnou výrobnou firmou. Vyše 1 000 automatických testov.</p></div>
+        <ul class="tags" aria-label="Technológie"><li>PWA</li><li>Firebase</li><li>Stripe</li><li>PDF.js</li><li>Vercel</li></ul>
+      </div>
     </li>
     <li class="proj">
-      <p class="slip"><span class="sr">Predtým: </span>stôl 4: 3 pivá, kofola, zaplatí zajtra</p>
-      <div class="pname"><img src="/novy/img/logo-naucet.png" alt="" width="64" height="64"><h3>Na-účet</h3></div>
-      <p class="pdesc">Bezplatný systém pre bary a krčmy. Obsluha vedie účty hostí a tržby bez papiera.</p>
-      <p class="pmeta"><span>V prevádzke</span><a href="https://na-ucet.web.app">na-ucet.web.app</a><a href="https://play.google.com/store/apps/details?id=sk.naucet.app">Google Play</a></p>
-    </li>
-    <li class="proj">
-      <p class="slip"><span class="sr">Predtým: </span>obvolať všetkých, kto ide?</p>
-      <div class="pname"><img src="/novy/img/logo-dhz.png" alt="" width="64" height="64"><h3>DHZ Poplach</h3></div>
-      <p class="pdesc">Poplach a chat pre dobrovoľných hasičov. Jedno ťuknutie zazvoní všetkým a&nbsp;veliteľ hneď vidí, kto ide.</p>
-      <p class="pmeta"><span>V Google Play</span><a href="https://play.google.com/store/apps/details?id=sk.dhz.poplach">Google Play</a></p>
-    </li>
-    <li class="proj">
-      <p class="slip"><span class="sr">Predtým: </span>ponuka a faktúra na papieri, večer do PC</p>
-      <div class="pname"><img src="/novy/img/logo-kmg.png" alt="" width="64" height="64"><h3>KMG stav</h3></div>
-      <p class="pdesc">Web stavebnej firmy z&nbsp;Bardejova a aplikácia na ponuky a faktúry s&nbsp;QR platbou priamo na stavbe.</p>
-      <p class="pmeta"><span>Zákazka</span><a href="https://kmgstav.sk">kmgstav.sk</a></p>
-    </li>
-    <li class="proj">
-      <p class="slip"><span class="sr">Predtým: </span>kto berie stan? hľadaj v&nbsp;chate…</p>
+      <p class="slip"><span class="sr" data-cs="Předtím:">Predtým:</span> <span data-cs="kdo bere stan? hledej v&nbsp;chatu…">kto berie stan? hľadaj v&nbsp;chate…</span></p>
       <div class="pname"><img src="/novy/img/logo-campsync.png" alt="" width="64" height="64"><h3>CampSync</h3></div>
-      <p class="pdesc">Spoločné plánovanie výletov. Partia zdieľa zoznamy vecí a&nbsp;všetci vidia zmeny hneď.</p>
-      <p class="pmeta"><span>V Google Play</span><a href="https://campsync.sk">campsync.sk</a><a href="https://play.google.com/store/apps/details?id=sk.campsync.twa">Google Play</a></p>
+      <p class="pdesc" data-cs="Společné plánování výletů. Parta sdílí seznamy věcí a&nbsp;všichni vidí změny hned.">Spoločné plánovanie výletov. Partia zdieľa zoznamy vecí a&nbsp;všetci vidia zmeny hneď.</p>
+      <div class="pmeta"><span class="pst" data-cs="V&nbsp;Google Play">V&nbsp;Google Play</span><span class="pstat" data-cs="90+ iterací vývoje">90+ iterácií vývoja</span><a href="https://campsync.sk">campsync.sk</a><a href="https://play.google.com/store/apps/details?id=sk.campsync.twa">Google Play</a>
+        <button type="button" class="more" aria-expanded="false" aria-controls="det-2"><span class="m-open" data-cs="Podívat se blíž">Pozrieť bližšie</span><span class="m-close" data-cs="Zavřít">Zavrieť</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="pdet" id="det-2" hidden>
+        <div><h4>Problém</h4><p data-cs="Seznamy se ztrácejí v&nbsp;chatech a&nbsp;nikdo neví, kdo co bere.">Zoznamy sa strácajú v&nbsp;chatoch a&nbsp;nikto nevie, kto čo berie.</p></div>
+        <div><h4 data-cs="Řešení">Riešenie</h4><p data-cs="Sdílené party v&nbsp;reálném čase, e-mailové pozvánky v&nbsp;jazyce zvoucího (SK/EN), push upozornění a&nbsp;čtyři tematické světy.">Zdieľané partie v&nbsp;reálnom čase, e-mailové pozvánky v&nbsp;jazyku pozývajúceho (SK/EN), push upozornenia a&nbsp;štyri tematické svety.</p></div>
+        <div><h4 data-cs="Výsledek">Výsledok</h4><p data-cs="Vlastní doména a&nbsp;aplikace v&nbsp;Google Play od října 2026.">Vlastná doména a&nbsp;aplikácia v&nbsp;Google Play od októbra 2026.</p></div>
+        <ul class="tags" aria-label="Technológie"><li>PWA</li><li>Android</li><li>Firebase</li><li>Vercel</li><li>SEO</li></ul>
+      </div>
     </li>
     <li class="proj">
-      <p class="slip"><span class="sr">Predtým: </span>dochádzka na papieri, ponuky po telefóne</p>
+      <p class="slip"><span class="sr" data-cs="Předtím:">Predtým:</span> <span data-cs="nabídka a&nbsp;faktura na papíře, večer do PC">ponuka a&nbsp;faktúra na papieri, večer do PC</span></p>
+      <div class="pname"><img src="/novy/img/logo-kmg.png" alt="" width="64" height="64"><h3>KMG stav</h3></div>
+      <p class="pdesc" data-cs="Web stavební firmy z&nbsp;Bardejova a&nbsp;aplikace, ve které majitel píše nabídky a&nbsp;faktury přímo na stavbě.">Web stavebnej firmy z&nbsp;Bardejova a&nbsp;aplikácia, v&nbsp;ktorej majiteľ píše ponuky a&nbsp;faktúry priamo na stavbe.</p>
+      <div class="pmeta"><span class="pst" data-cs="Zakázka">Zákazka</span><span class="pstat" data-cs="Nabídka za 5 minut">Ponuka za 5 minút</span><a href="https://kmgstav.sk">kmgstav.sk</a>
+        <button type="button" class="more" aria-expanded="false" aria-controls="det-3"><span class="m-open" data-cs="Podívat se blíž">Pozrieť bližšie</span><span class="m-close" data-cs="Zavřít">Zavrieť</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="pdet" id="det-3" hidden>
+        <div><h4>Problém</h4><p data-cs="Malá firma se potřebovala najít na Googlu, ukázat realizace a&nbsp;ulehčit papírování. Bez webmastera a&nbsp;drahých programů.">Malá firma sa potrebovala nájsť na Googli, ukázať realizácie a&nbsp;uľahčiť papierovanie. Bez webmastera a&nbsp;drahých programov.</p></div>
+        <div><h4 data-cs="Řešení">Riešenie</h4><p data-cs="Galerie s&nbsp;porovnáním před a&nbsp;po, nabídka na fakturu jedním klikem, PDF přímo v&nbsp;telefonu a&nbsp;QR platba PAY by square z&nbsp;vlastního kódu. Web bez cookies.">Galéria s&nbsp;porovnaním pred a&nbsp;po, ponuka na faktúru jedným klikom, PDF priamo v&nbsp;telefóne a&nbsp;QR platba PAY by square z&nbsp;vlastného kódu. Web bez cookies.</p></div>
+        <div><h4 data-cs="Výsledek">Výsledok</h4><p data-cs="Nabídka přímo na stavbě z&nbsp;mobilu a&nbsp;provoz za minimum.">Ponuka priamo na stavbe z&nbsp;mobilu a&nbsp;prevádzka za minimum.</p></div>
+        <ul class="tags" aria-label="Technológie"><li>PWA</li><li>SEO</li><li>Vercel</li><li>pdf-lib</li></ul>
+      </div>
+    </li>
+    <li class="proj">
+      <p class="slip"><span class="sr" data-cs="Předtím:">Predtým:</span> <span data-cs="docházka na papíře, nabídky po telefonu">dochádzka na papieri, ponuky po telefóne</span></p>
       <div class="pname"><img src="/novy/img/logo-hk.png" alt="" width="64" height="64"><h3>HK Build</h3></div>
-      <p class="pdesc">Web a interná aplikácia pre H&amp;K Invest Slovakia: dochádzka, ponuky a galéria realizácií.</p>
-      <p class="pmeta"><span>Rozpracované, doména sa pripravuje</span></p>
+      <p class="pdesc" data-cs="Web a&nbsp;interní aplikace pro stavební firmu H&amp;K Invest Slovakia: docházka, nabídky a&nbsp;galerie realizací.">Web a&nbsp;interná aplikácia pre stavebnú firmu H&amp;K Invest Slovakia: dochádzka, ponuky a&nbsp;galéria realizácií.</p>
+      <div class="pmeta"><span class="pst" data-cs="Rozpracováno">Rozpracované</span><span class="pstat" data-cs="Docházka za pár vteřin">Dochádzka za pár sekúnd</span><span class="pst" data-cs="Vlastní doména se připravuje.">Vlastná doména sa pripravuje.</span>
+        <button type="button" class="more" aria-expanded="false" aria-controls="det-4"><span class="m-open" data-cs="Podívat se blíž">Pozrieť bližšie</span><span class="m-close" data-cs="Zavřít">Zavrieť</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="pdet" id="det-4" hidden>
+        <div><h4>Problém</h4><p data-cs="Firma řešila docházku, nabídky i&nbsp;ukázky prací papírově a&nbsp;telefonicky.">Firma riešila dochádzku, ponuky aj ukážky prác papierovo a&nbsp;telefonicky.</p></div>
+        <div><h4 data-cs="Řešení">Riešenie</h4><p data-cs="Firemní web, galerie, kterou si firma plní z&nbsp;mobilu přímo na stavbě, a&nbsp;PWA s&nbsp;rolemi Firma a&nbsp;Mistr.">Firemný web, galéria, ktorú si firma plní z&nbsp;mobilu priamo na stavbe, a&nbsp;PWA s&nbsp;rolami Firma a&nbsp;Majster.</p></div>
+        <div><h4 data-cs="Výsledek">Výsledok</h4><p data-cs="Docházka za pár vteřin, nabídka za minuty a&nbsp;celé řešení běží bez měsíčních poplatků.">Dochádzka za pár sekúnd, ponuka za minúty a&nbsp;celé riešenie beží bez mesačných poplatkov.</p></div>
+        <ul class="tags" aria-label="Technológie"><li>PWA</li><li>Vercel Blob</li><li>Upstash</li><li>Resend</li></ul>
+      </div>
+    </li>
+    <li class="proj">
+      <p class="slip"><span class="sr" data-cs="Předtím:">Predtým:</span> <span data-cs="obvolat všechny, kdo jede?">obvolať všetkých, kto ide?</span></p>
+      <div class="pname"><img src="/novy/img/logo-dhz.png" alt="" width="64" height="64"><h3>DHZ Poplach</h3></div>
+      <p class="pdesc" data-cs="Poplach a&nbsp;chat pro dobrovolné hasiče. Jedno ťuknutí zazvoní všem a&nbsp;velitel hned vidí, kdo jede.">Poplach a&nbsp;chat pre dobrovoľných hasičov. Jedno ťuknutie zazvoní všetkým a&nbsp;veliteľ hneď vidí, kto ide.</p>
+      <div class="pmeta"><span class="pst" data-cs="V&nbsp;Google Play">V&nbsp;Google Play</span><span class="pstat" data-cs="Jedno ťuknutí = poplach">Jedno ťuknutie = poplach</span><a href="https://play.google.com/store/apps/details?id=sk.dhz.poplach">Google Play</a>
+        <button type="button" class="more" aria-expanded="false" aria-controls="det-5"><span class="m-open" data-cs="Podívat se blíž">Pozrieť bližšie</span><span class="m-close" data-cs="Zavřít">Zavrieť</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="pdet" id="det-5" hidden>
+        <div><h4>Problém</h4><p data-cs="Hasiči se svolávají telefonáty a&nbsp;chaty. Zpráva se ztratí a&nbsp;velitel nemá přehled.">Hasiči sa zvolávajú telefonátmi a&nbsp;chatmi. Správa sa stratí a&nbsp;veliteľ nemá prehľad.</p></div>
+        <div><h4 data-cs="Řešení">Riešenie</h4><p data-cs="Push upozornění se zvukem i&nbsp;při zavřené aplikaci, potvrzení JDU / NEJDU v&nbsp;reálném čase, chat a&nbsp;uzavřený sbor s&nbsp;pozvánkou.">Push upozornenie so zvukom aj pri zatvorenej aplikácii, potvrdenie IDEM / NEJDEM v&nbsp;reálnom čase, chat a&nbsp;uzavretý zbor s&nbsp;pozvánkou.</p></div>
+        <div><h4 data-cs="Výsledek">Výsledok</h4><p data-cs="Běží na webu i&nbsp;v Google Play.">Beží na webe aj v&nbsp;Google Play.</p></div>
+        <ul class="tags" aria-label="Technológie"><li>PWA</li><li>Firebase FCM</li><li>Android</li></ul>
+      </div>
+    </li>
+    <li class="proj">
+      <p class="slip"><span class="sr" data-cs="Předtím:">Predtým:</span> <span data-cs="stůl 4: 3 piva, kofola, zaplatí zítra">stôl 4: 3 pivá, kofola, zaplatí zajtra</span></p>
+      <div class="pname"><img src="/novy/img/logo-naucet.png" alt="" width="64" height="64"><h3>Na-účet</h3></div>
+      <p class="pdesc" data-cs="Bezplatný systém pro bary a&nbsp;hospody. Obsluha vede účty hostů a&nbsp;tržby bez papíru.">Bezplatný systém pre bary a&nbsp;krčmy. Obsluha vedie účty hostí a&nbsp;tržby bez papiera.</p>
+      <div class="pmeta"><span class="pst" data-cs="V&nbsp;provozu">V&nbsp;prevádzke</span><span class="pstat" data-cs="Každý bar má vlastní data">Každý bar má vlastné dáta</span><a href="https://na-ucet.web.app">na-ucet.web.app</a><a href="https://play.google.com/store/apps/details?id=sk.naucet.app">Google Play</a>
+        <button type="button" class="more" aria-expanded="false" aria-controls="det-6"><span class="m-open" data-cs="Podívat se blíž">Pozrieť bližšie</span><span class="m-close" data-cs="Zavřít">Zavrieť</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="pdet" id="det-6" hidden>
+        <div><h4>Problém</h4><p data-cs="Malé bary používají papír, sešity nebo drahé pokladní systémy.">Malé bary používajú papier, zošity alebo drahé pokladničné systémy.</p></div>
+        <div><h4 data-cs="Řešení">Riešenie</h4><p data-cs="Přihlášení přes Google, oddělená data pro každý podnik, synchronizace mezi zařízeními v&nbsp;reálném čase a&nbsp;instalace jako aplikace.">Prihlásenie cez Google, oddelené dáta pre každý podnik, synchronizácia medzi zariadeniami v&nbsp;reálnom čase a&nbsp;inštalácia ako aplikácia.</p></div>
+        <div><h4 data-cs="Výsledek">Výsledok</h4><p data-cs="Spuštěná a&nbsp;v dalším vývoji. Připravuje se vlastní doména a&nbsp;Apple Sign In.">Spustená a&nbsp;v ďalšom vývoji. Pripravuje sa vlastná doména a&nbsp;Apple Sign In.</p></div>
+        <ul class="tags" aria-label="Technológie"><li>PWA</li><li>Firestore</li><li>Multi-tenant</li></ul>
+      </div>
     </li>
   </ul>
 </section>
 
 <section class="sec">
-  <h2>Čo robím</h2>
+  <h2 data-cs="Co dělám">Čo robím</h2>
+  <p class="sec-sub" data-cs="Čtyři věci, ve kterých jsem silný.">Štyri veci, v&nbsp;ktorých som silný.</p>
   <div class="svc">
-    <div><h3>Firemné weby</h3><p>Rýchly web, ktorý zákazníci nájdu na Googli. Galéria realizácií, doména, certifikát a&nbsp;žiadne sledovacie cookies.</p></div>
-    <div><h3>Aplikácie na mieru</h3><p>Aplikácia, ktorú si nainštalujete do telefónu ako každú inú. Na želanie aj v&nbsp;Google Play.</p></div>
-    <div><h3>Interné systémy</h3><p>Ponuky, faktúry s&nbsp;QR platbou, dochádzka, zákazky a&nbsp;sklad.</p></div>
-    <div><h3>Spustenie a starostlivosť</h3><p>Nasadenie, prihlasovanie, platby cez Stripe a&nbsp;ďalší vývoj podľa praxe.</p></div>
+    <div><h3 data-cs="Firemní weby">Firemné weby</h3><p data-cs="Rychlý web, který zákazníci najdou na Googlu. Galerie realizací, doména, certifikát a&nbsp;žádné sledovací cookies.">Rýchly web, ktorý zákazníci nájdu na Googli. Galéria realizácií, doména, certifikát a&nbsp;žiadne sledovacie cookies.</p></div>
+    <div><h3 data-cs="Aplikace na míru">Aplikácie na mieru</h3><p data-cs="Aplikace, kterou si nainstalujete do telefonu jako každou jinou. Na přání i&nbsp;v&nbsp;Google Play.">Aplikácia, ktorú si nainštalujete do telefónu ako každú inú. Na želanie aj v&nbsp;Google Play.</p></div>
+    <div><h3 data-cs="Interní systémy">Interné systémy</h3><p data-cs="Nabídky, faktury s&nbsp;QR platbou, docházka, zakázky a&nbsp;sklad. Vše, co dnes řešíte papírem a&nbsp;Excelem.">Ponuky, faktúry s&nbsp;QR platbou, dochádzka, zákazky a&nbsp;sklad. Všetko, čo dnes riešite papierom a&nbsp;Excelom.</p></div>
+    <div><h3 data-cs="Spuštění a péče">Spustenie a starostlivosť</h3><p data-cs="Nasazení, přihlašování, platby přes Stripe a&nbsp;další vývoj podle toho, co se v&nbsp;praxi osvědčí.">Nasadenie, prihlasovanie, platby cez Stripe a&nbsp;ďalší vývoj podľa toho, čo sa v&nbsp;praxi osvedčí.</p></div>
   </div>
-  <p class="ai">Projekty staviam s&nbsp;pomocou AI (Claude). Zadanie, rozhodnutia, testovanie a&nbsp;zodpovednosť za výsledok mám ja.</p>
+</section>
+
+<section class="sec about" id="o-mne">
+  <div>
+    <p class="label" data-cs="O mně">O mne</p>
+    <h2 data-cs="Jeden člověk na celý projekt: od nápadu po aplikaci v&nbsp;Google Play.">Jeden človek na celý projekt: od nápadu po aplikáciu v&nbsp;Google Play.</h2>
+    <p class="txt" data-cs="Navrhuji aplikace tak, aby je zvládl každý: málo klikání, velká tlačítka a&nbsp;přehledné obrazovky. Design, vývoj, nasazení i&nbsp;SEO dělám sám.">Navrhujem aplikácie tak, aby ich zvládol každý: málo klikania, veľké tlačidlá a&nbsp;prehľadné obrazovky. Dizajn, vývoj, nasadenie aj SEO robím sám.</p>
+    <p class="txt" data-cs="Projekty stavím s&nbsp;pomocí AI (Claude). Zadání, rozhodnutí, testování a&nbsp;odpovědnost za výsledek mám já. Díky tomu jdu od nápadu k&nbsp;funkčnímu produktu za týdny, ne za měsíce.">Projekty staviam s&nbsp;pomocou AI (Claude). Zadanie, rozhodnutia, testovanie a&nbsp;zodpovednosť za výsledok mám ja. Vďaka tomu sa dostanem od nápadu k&nbsp;funkčnému produktu za týždne, nie za mesiace.</p>
+  </div>
+  <img src="/img/char.webp" alt="Ilustrácia: Jakub pri notebooku" data-cs-alt="Ilustrace: Jakub u notebooku" width="686" height="616" loading="lazy">
 </section>
 
 <section class="sec" id="postup">
-  <h2>Ako to ide</h2>
+  <h2 data-cs="Jak to jde">Ako to ide</h2>
+  <p class="sec-sub" data-cs="Pět kroků, žádná byrokracie.">Päť krokov, žiadna byrokracia.</p>
   <ol class="steps">
-    <li><span class="n" aria-hidden="true">1.</span><h3>Rozhovor</h3><p>Poviete mi, čo dnes riešite papierom alebo Excelom.</p></li>
-    <li><span class="n" aria-hidden="true">2.</span><h3>Návrh</h3><p>Ukážem, ako to bude vyzerať, a&nbsp;cenu poviem vopred.</p></li>
-    <li><span class="n" aria-hidden="true">3.</span><h3>Vývoj</h3><p>Po malých krokoch, so živou ukážkou, ktorú si skúšate.</p></li>
-    <li><span class="n" aria-hidden="true">4.</span><h3>Spustenie</h3><p>Doména, nasadenie, prístupy a&nbsp;krátke zaškolenie.</p></li>
-    <li><span class="n" aria-hidden="true">5.</span><h3>Starostlivosť</h3><p>Opravy a&nbsp;nové funkcie podľa toho, ako sa aplikácia používa.</p></li>
+    <li><span class="n" aria-hidden="true">1.</span><h3>Rozhovor</h3><p data-cs="Řeknete mi, co dnes řešíte papírem nebo Excelem.">Poviete mi, čo dnes riešite papierom alebo Excelom.</p></li>
+    <li><span class="n" aria-hidden="true">2.</span><h3>Návrh</h3><p data-cs="Ukážu, jak to bude vypadat, a&nbsp;navrhnu cenu předem.">Ukážem, ako to bude vyzerať, a&nbsp;navrhnem cenu vopred.</p></li>
+    <li><span class="n" aria-hidden="true">3.</span><h3>Vývoj</h3><p data-cs="Po malých krocích, s&nbsp;živou ukázkou, kterou si zkoušíte.">Po malých krokoch, so živou ukážkou, ktorú si skúšate.</p></li>
+    <li><span class="n" aria-hidden="true">4.</span><h3 data-cs="Spuštění">Spustenie</h3><p data-cs="Doména, nasazení, přístupy a&nbsp;krátké zaškolení.">Doména, nasadenie, prístupy a&nbsp;krátke zaškolenie.</p></li>
+    <li><span class="n" aria-hidden="true">5.</span><h3 data-cs="Péče">Starostlivosť</h3><p data-cs="Opravy a&nbsp;nové funkce podle praxe.">Opravy a&nbsp;nové funkcie podľa praxe.</p></li>
   </ol>
 </section>
 
 <section class="sec contact" id="kontakt">
   <div>
-    <h2>Napíšte mi, čo dnes riešite na papieri.</h2>
-    <p class="sub">Odpoviem spravidla do 24&nbsp;hodín.</p>
+    <h2>Máte nápad?</h2>
+    <p class="sub" data-cs="Odpovím vám zpravidla do 24&nbsp;hodin.">Odpoviem vám spravidla do 24&nbsp;hodín.</p>
     <div class="btns">
-      <button type="button" class="btn btn-p js-form">Napíšte mi</button>
-      <button type="button" class="btn btn-s" id="copy-mail">Skopírovať e-mail</button>
+      <button type="button" class="btn btn-p js-form" data-cs="Napsat zprávu">Napísať správu</button>
+      <button type="button" class="btn btn-s" id="copy-mail" data-cs="Kopírovat adresu">Skopírovať adresu</button>
     </div>
   </div>
-  <div class="todo" aria-hidden="true"><b>Na tento týždeň</b><span>objednať materiál</span><span>napísať Jakubovi</span></div>
+  <div class="todo" aria-hidden="true"><b data-cs="Na tento týden">Na tento týždeň</b><span data-cs="objednat materiál">objednať materiál</span><span data-cs="napsat Jakubovi">napísať Jakubovi</span></div>
 </section>
 </main>
 
 <footer>
-  <span>© 2026 Jakub Knap</span>
+  <span>© 2026 Jakub Knap <span class="made" data-cs="Postaveno s&nbsp;pomocí Claude.">Postavené s&nbsp;pomocou Claude.</span></span>
   <nav aria-label="Sociálne siete">
     <a href="https://www.facebook.com/share/1FDtGiCJJ3/">Facebook</a>
     <a href="https://www.linkedin.com/in/jakub-knap-ab189343b">LinkedIn</a>
@@ -319,19 +433,19 @@ footer nav a { color: var(--soft); font-weight: 500; }
 
 <div class="cf-back" id="cform-back" hidden></div>
 <form id="cform" role="dialog" aria-modal="true" aria-labelledby="cf-t" novalidate hidden>
-  <button type="button" class="cf-x" id="cf-x" aria-label="Zavrieť">✕</button>
-  <h3 id="cf-t">Napíšte mi</h3>
-  <p class="cf-s">Odpoviem vám spravidla do 24 hodín.</p>
+  <button type="button" class="cf-x" id="cf-x" aria-label="Zavrieť" data-cs-aria="Zavřít">✕</button>
+  <h3 id="cf-t" data-cs="Napište mi">Napíšte mi</h3>
+  <p class="cf-s" data-cs="Odpovím vám zpravidla do 24 hodin.">Odpoviem vám spravidla do 24 hodín.</p>
   <div class="cf-row">
-    <label>Meno<input name="fname" autocomplete="given-name" required></label>
-    <label>Priezvisko<input name="lname" autocomplete="family-name" required></label>
+    <label><span data-cs="Jméno">Meno</span><input name="fname" autocomplete="given-name" required></label>
+    <label><span data-cs="Příjmení">Priezvisko</span><input name="lname" autocomplete="family-name" required></label>
   </div>
-  <label>E-mail (na odpoveď)<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
-  <label>Čo dnes riešite papierom alebo Excelom?<textarea name="message" rows="4" required></textarea></label>
+  <label><span data-cs="E-mail (na odpověď)">E-mail (na odpoveď)</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+  <label><span data-cs="Zpráva">Správa</span><textarea name="message" rows="4" required></textarea></label>
   <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
-  <button type="submit" class="btn btn-p cf-send" id="cf-send">Odoslať správu</button>
+  <button type="submit" class="btn btn-p cf-send" id="cf-send" data-cs="Odeslat zprávu">Odoslať správu</button>
   <p class="cf-msg" id="cf-msg" role="status"></p>
-  <p class="cf-fine">Odoslaním súhlasíte so spracovaním údajov len na účel odpovede.</p>
+  <p class="cf-fine" data-cs="Odesláním souhlasíte se zpracováním údajů pouze za účelem odpovědi.">Odoslaním súhlasíte so spracovaním údajov len na účel odpovede.</p>
 </form>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -339,20 +453,58 @@ footer nav a { color: var(--soft); font-weight: 500; }
 (function () {
   var EM = ["1jakub.knap1", "gmail.com"].join(String.fromCharCode(64));
   var WEB3_KEY = "0a4b3815-2231-4ba1-b9b5-786ffde749db";
-  var cform = document.getElementById("cform"), cback = document.getElementById("cform-back"), cmsg = document.getElementById("cf-msg"), csend = document.getElementById("cf-send");
-  var toast = document.getElementById("toast"), tt, opener = null;
+  var lang = "sk";
+  var T = {
+    sk: { req: "Vyplňte všetky polia správne.", sending: "Odosielam…", ok: "Ďakujem! Správa je odoslaná, ozvem sa čoskoro.", err: "Nepodarilo sa odoslať. Skúste to znova alebo napíšte na " + EM + ".", copied: "Adresa skopírovaná: " + EM, addr: "Adresa: " + EM, title: "Jakub Knap – aplikácie a weby na mieru pre malé firmy" },
+    cs: { req: "Vyplňte správně všechna pole.", sending: "Odesílám…", ok: "Děkuji! Zpráva je odeslána, brzy se ozvu.", err: "Odeslání se nepodařilo. Zkuste to znovu nebo napište na " + EM + ".", copied: "Adresa zkopírována: " + EM, addr: "Adresa: " + EM, title: "Jakub Knap – aplikace a weby na míru pro malé firmy" }
+  };
+
+  /* language */
+  var txt = [].slice.call(document.querySelectorAll("[data-cs]"));
+  txt.forEach(function (e) { e.setAttribute("data-sk", e.innerHTML); });
+  var aria = [].slice.call(document.querySelectorAll("[data-cs-aria]"));
+  aria.forEach(function (e) { e.setAttribute("data-sk-aria", e.getAttribute("aria-label")); });
+  var alts = [].slice.call(document.querySelectorAll("[data-cs-alt]"));
+  alts.forEach(function (e) { e.setAttribute("data-sk-alt", e.getAttribute("alt")); });
+  var bsk = document.getElementById("b-sk"), bcs = document.getElementById("b-cs");
+  function setLang(l) {
+    lang = l;
+    txt.forEach(function (e) { e.innerHTML = e.getAttribute(l === "cs" ? "data-cs" : "data-sk"); });
+    aria.forEach(function (e) { e.setAttribute("aria-label", e.getAttribute(l === "cs" ? "data-cs-aria" : "data-sk-aria")); });
+    alts.forEach(function (e) { e.setAttribute("alt", e.getAttribute(l === "cs" ? "data-cs-alt" : "data-sk-alt")); });
+    document.documentElement.lang = l === "cs" ? "cs" : "sk";
+    document.title = T[l].title;
+    bsk.setAttribute("aria-pressed", l === "sk"); bcs.setAttribute("aria-pressed", l === "cs");
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+  bsk.onclick = function () { setLang("sk"); };
+  bcs.onclick = function () { setLang("cs"); };
+  try { if (localStorage.getItem("lang") === "cs") setLang("cs"); } catch (e) {}
+
+  /* project details */
+  [].forEach.call(document.querySelectorAll(".more"), function (b) {
+    b.addEventListener("click", function () {
+      var p = document.getElementById(b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", open); p.hidden = !open;
+    });
+  });
+
+  /* toast, copy */
+  var toast = document.getElementById("toast"), tt;
   function say(m, ms) { toast.textContent = m; toast.hidden = false; clearTimeout(tt); tt = setTimeout(function () { toast.hidden = true; }, ms || 2600); }
+  document.getElementById("copy-mail").addEventListener("click", function () {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(EM).then(function () { say(T[lang].copied); }, function () { say(T[lang].addr, 6000); });
+    else say(T[lang].addr, 6000);
+  });
+
+  /* contact form */
+  var cform = document.getElementById("cform"), cback = document.getElementById("cform-back"), cmsg = document.getElementById("cf-msg"), csend = document.getElementById("cf-send"), opener = null;
   function openForm(e) { opener = e && e.currentTarget; cform.hidden = false; cback.hidden = false; cmsg.textContent = ""; cmsg.className = "cf-msg"; setTimeout(function () { cform.fname.focus(); }, 40); }
   function closeForm() { cform.hidden = true; cback.hidden = true; if (opener) opener.focus(); }
   [].forEach.call(document.querySelectorAll(".js-form"), function (b) { b.addEventListener("click", openForm); });
   document.getElementById("cf-x").onclick = closeForm;
   cback.addEventListener("click", closeForm);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !cform.hidden) closeForm(); });
-  document.getElementById("copy-mail").addEventListener("click", function () {
-    var done = function () { say("E-mail je skopírovaný: " + EM); };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(EM).then(done, function () { say("Adresa: " + EM, 6000); });
-    else say("Adresa: " + EM, 6000);
-  });
   cform.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = cform, ok = true;
@@ -360,15 +512,15 @@ footer nav a { color: var(--soft); font-weight: 500; }
       var el = f[n], bad = !el.value.trim() || (n === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
       el.classList.toggle("bad", bad); if (bad) ok = false;
     });
-    if (!ok) { cmsg.className = "cf-msg err"; cmsg.textContent = "Vyplňte všetky polia správne."; return; }
+    if (!ok) { cmsg.className = "cf-msg err"; cmsg.textContent = T[lang].req; return; }
     if (f.botcheck.value) return;
     var name = f.fname.value.trim() + " " + f.lname.value.trim();
-    csend.disabled = true; cmsg.className = "cf-msg"; cmsg.textContent = "Odosielam…";
+    csend.disabled = true; cmsg.className = "cf-msg"; cmsg.textContent = T[lang].sending;
     fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ access_key: WEB3_KEY, subject: "Nová správa z portfólia – " + name, from_name: "Portfólio", name: name, email: f.email.value.trim(), message: f.message.value.trim() }) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (!d.success) throw 0; cmsg.className = "cf-msg ok"; cmsg.textContent = "Ďakujem! Správa je odoslaná, ozvem sa čoskoro."; f.reset(); setTimeout(closeForm, 3200); })
-      .catch(function () { cmsg.className = "cf-msg err"; cmsg.textContent = "Nepodarilo sa odoslať. Skúste to znova alebo napíšte na " + EM + "."; })
+      .then(function (d) { if (!d.success) throw 0; cmsg.className = "cf-msg ok"; cmsg.textContent = T[lang].ok; f.reset(); setTimeout(closeForm, 3200); })
+      .catch(function () { cmsg.className = "cf-msg err"; cmsg.textContent = T[lang].err; })
       .then(function () { csend.disabled = false; });
   });
 })();
