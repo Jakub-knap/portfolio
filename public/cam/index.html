@@ -80,6 +80,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .ncs-svg #ncgrid path { stroke: rgba(127,216,234,.08); }
 .ncs-svg .stock { fill: none; stroke: rgba(220,227,234,.28); stroke-width: 1; stroke-dasharray: 5 5; }
 .ncs-svg .part { fill: rgba(127,216,234,.06); stroke: #DCE3EA; stroke-width: 1.6; stroke-linejoin: round; }
+.ncs-svg .pocket { fill: rgba(127,216,234,.04); stroke: #DCE3EA; stroke-width: 1.4; stroke-dasharray: 4 4; transition: fill .4s; }
+.ncs-svg .pocket.done { fill: rgba(5,7,10,.55); stroke-dasharray: none; }
+.ncs-svg .tr-f { fill: none; stroke: #4DA3FF; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ncs-svg .tr-r { fill: none; stroke: rgba(255,198,41,.6); stroke-width: 1.2; stroke-dasharray: 4 4; }
 .ncs-svg .cm { stroke: rgba(127,216,234,.4); stroke-width: 1; }
 .ncs-svg .hole { fill: transparent; stroke: rgba(220,227,234,.42); stroke-width: 1.2; stroke-dasharray: 3 3; transform-box: fill-box; transform-origin: center; transition: fill .25s, stroke .25s; }
 .ncs-svg .hole.done { fill: #07090C; stroke: #DCE3EA; stroke-dasharray: none; animation: nchole .45s ease-out; }
@@ -177,6 +181,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .sheet svg { display: block; width: 100%; height: auto; }
 .sheet svg .p { fill: #DDE1E5; stroke: #1D232B; stroke-width: 2; stroke-linejoin: round; }
 .sheet svg .h { fill: #ECEEF0; stroke: #1D232B; stroke-width: 1.6; }
+.sheet svg .k { fill: #C9CED4; stroke: #1D232B; stroke-width: 1.6; }
 .sheet svg .z circle { fill: #ECEEF0; stroke: #1D232B; stroke-width: 1.6; } .sheet svg .z path { fill: #1D232B; }
 .sheet svg text { font: 700 13px var(--sans); fill: #1D232B; }
 .sheet table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
@@ -329,14 +334,13 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
       <svg class="ncs-svg" viewBox="0 0 600 340" aria-hidden="true" focusable="false">
         <defs><pattern id="ncgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(111,155,255,.09)"/></pattern></defs>
         <rect width="600" height="340" fill="url(#ncgrid)"/>
-        <rect class="stock" x="56" y="66" width="488" height="208" rx="2"/>
-        <path class="part" d="M60 70H260V130A20 20 0 0 0 280 150H320A20 20 0 0 0 340 130V70H540V270H60Z"/>
-        <path class="cm" d="M87 110H113M100 97V123"/><circle class="hole" data-i="0" cx="100" cy="110" r="6.8"/><path class="thr" data-i="0" d="M108 110A8 8 0 1 1 100 102"/><path class="cm" d="M87 230H113M100 217V243"/><circle class="hole" data-i="1" cx="100" cy="230" r="6.8"/><path class="thr" data-i="1" d="M108 230A8 8 0 1 1 100 222"/><path class="cm" d="M207 230H233M220 217V243"/><circle class="hole" data-i="2" cx="220" cy="230" r="6.8"/><path class="cm" d="M367 230H393M380 217V243"/><circle class="hole" data-i="3" cx="380" cy="230" r="6.8"/><path class="cm" d="M487 230H513M500 217V243"/><circle class="hole" data-i="4" cx="500" cy="230" r="6.8"/><path class="thr" data-i="4" d="M508 230A8 8 0 1 1 500 222"/><path class="cm" d="M487 110H513M500 97V123"/><circle class="hole" data-i="5" cx="500" cy="110" r="6.8"/><path class="thr" data-i="5" d="M508 110A8 8 0 1 1 500 102"/>
-        <path class="tp-ghost" d="M30 300 L48 260 L48 70 A12 12 0 0 1 60 58 L260 58 A12 12 0 0 1 272 70 L272 130 A8 8 0 0 0 280 138 L320 138 A8 8 0 0 0 328 130 L328 70 A12 12 0 0 1 340 58 L540 58 A12 12 0 0 1 552 70 L552 270 A12 12 0 0 1 540 282 L60 282 A12 12 0 0 1 48 270 L48 260 L30 300"/>
-        <path class="tp" d="M30 300 L48 260 L48 70 A12 12 0 0 1 60 58 L260 58 A12 12 0 0 1 272 70 L272 130 A8 8 0 0 0 280 138 L320 138 A8 8 0 0 0 328 130 L328 70 A12 12 0 0 1 340 58 L540 58 A12 12 0 0 1 552 70 L552 270 A12 12 0 0 1 540 282 L60 282 A12 12 0 0 1 48 270 L48 260 L30 300"/>
+        <rect class="part" x="60" y="70" width="480" height="200" rx="1"/>
+        <rect class="pocket" x="240" y="130" width="120" height="80" rx="16"/>
+        <path class="cm" d="M87 110H113M100 97V123"/><circle class="hole" data-i="0" cx="100" cy="110" r="6.8"/><path class="thr" data-i="0" d="M108 110A8 8 0 1 1 100 102"/><path class="cm" d="M87 230H113M100 217V243"/><circle class="hole" data-i="1" cx="100" cy="230" r="6.8"/><path class="thr" data-i="1" d="M108 230A8 8 0 1 1 100 222"/><path class="cm" d="M167 170H193M180 157V183"/><circle class="hole" data-i="2" cx="180" cy="170" r="6.8"/><path class="cm" d="M407 170H433M420 157V183"/><circle class="hole" data-i="3" cx="420" cy="170" r="6.8"/><path class="cm" d="M487 230H513M500 217V243"/><circle class="hole" data-i="4" cx="500" cy="230" r="6.8"/><path class="thr" data-i="4" d="M508 230A8 8 0 1 1 500 222"/><path class="cm" d="M487 110H513M500 97V123"/><circle class="hole" data-i="5" cx="500" cy="110" r="6.8"/><path class="thr" data-i="5" d="M508 110A8 8 0 1 1 500 102"/>
+        <path class="tr-r" d=""/><path class="tr-f" d=""/>
         <g class="zero"><circle cx="60" cy="270" r="7"/><path d="M60 263A7 7 0 0 1 67 270H60ZM60 277A7 7 0 0 1 53 270H60Z"/></g>
-        <text class="lbl" x="70" y="304">G54</text>
-        <g class="tool" transform="translate(30 300)"><circle r="12"/><path d="M-4 0H4M0-4V4"/></g>
+        <text class="lbl" x="70" y="296">G54</text>
+        <g class="tool" transform="translate(0 0)"><circle r="12"/><path d="M-4 0H4M0-4V4"/></g>
       </svg>
       <div class="ncs-leg" aria-hidden="true"><span><i class="lf"></i><b data-cs="řez">rez</b></span><span><i class="lr"></i><b data-cs="rychloposuv">rýchloposuv</b></span></div>
       <div class="ncs-drag" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 4L2 8l3 4M11 4l3 4-3 4M2 8h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-cs="Tažením otočíte">Potiahnutím otočíte</b></div>
@@ -348,59 +352,85 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
 <li>O1010 <span class="k-c">(UKAZKA)</span></li>
 <li><span class="k-g">G21</span> <span class="k-g">G90</span> <span class="k-g">G17</span> <span class="k-g">G40</span> <span class="k-g">G49</span> <span class="k-g">G80</span></li>
 <li><span class="k-c">(----------)</span></li>
-<li><span class="k-c">(OBRYS)</span></li>
-<li><span class="k-c">(T7 - FREZA D12)</span></li>
-<li class="tc" data-a="r:12" data-m="e,tc,7"><span class="k-t">N10</span> <span class="k-t">T7</span> <span class="k-g">M06</span></li>
-<li>D7 H7</li>
-<li data-a="show" data-m="e,at,-15,-15,140 e,show"><span class="k-g">G54</span> <span class="k-g">G0</span> X-15. Y-15.</li>
-<li data-m="e,spin r,-15,-15,50"><span class="k-g">G43</span> Z50. S4000 <span class="k-g">M3</span></li>
+<li><span class="k-c">(PLOSNE FREZOVANIE)</span></li>
+<li><span class="k-c">(T2 - CELNA FREZA D50)</span></li>
+<li class="tc" data-m="e,tc,2"><span class="k-t">N10</span> <span class="k-t">T2</span> <span class="k-g">M06</span></li>
+<li>D2 H2</li>
+<li data-m="e,at,-30,80,140 e,show"><span class="k-g">G54</span> <span class="k-g">G0</span> X-30. Y80.</li>
+<li data-m="e,spin r,-30,80,10"><span class="k-g">G43</span> Z10. S2500 <span class="k-g">M3</span></li>
 <li><span class="k-g">M8</span></li>
-<li data-m="f,-15,-15,-10"><span class="k-g">G1</span> Z-10. F1000</li>
-<li data-a="p:0.0263" data-m="f,-6,5,-10"><span class="k-g">G41</span> D7 X0. Y5. F600</li>
-<li data-a="p:0.1517" data-m="f,-6,100,-10 f,-5.909,101.042,-10 f,-5.638,102.052,-10 f,-5.196,103,-10 f,-4.596,103.857,-10 f,-3.857,104.596,-10 f,-3,105.196,-10 f,-2.052,105.638,-10 f,-1.042,105.909,-10 f,0,106,-10">Y100.</li>
-<li data-a="p:0.2831" data-m="f,100,106,-10 f,101.042,105.909,-10 f,102.052,105.638,-10 f,103,105.196,-10 f,103.857,104.596,-10 f,104.596,103.857,-10 f,105.196,103,-10 f,105.638,102.052,-10 f,105.909,101.042,-10 f,106,100,-10">X100.</li>
-<li data-a="p:0.3191" data-m="f,106,70,-10">Y70.</li>
-<li data-a="p:0.3266" data-m="f,106.061,69.305,-10 f,106.241,68.632,-10 f,106.536,68,-10 f,106.936,67.429,-10 f,107.429,66.936,-10 f,108,66.536,-10 f,108.632,66.241,-10 f,109.305,66.061,-10 f,110,66,-10"><span class="k-g">G3</span> X110. Y60. R10.</li>
-<li data-a="p:0.3506" data-m="f,130,66,-10">X130.</li>
-<li data-a="p:0.3582" data-m="f,130.695,66.061,-10 f,131.368,66.241,-10 f,132,66.536,-10 f,132.571,66.936,-10 f,133.064,67.429,-10 f,133.464,68,-10 f,133.759,68.632,-10 f,133.939,69.305,-10 f,134,70,-10"><span class="k-g">G3</span> X140. Y70. R10.</li>
-<li data-a="p:0.4055" data-m="f,134,100,-10 f,134.091,101.042,-10 f,134.362,102.052,-10 f,134.804,103,-10 f,135.404,103.857,-10 f,136.143,104.596,-10 f,137,105.196,-10 f,137.948,105.638,-10 f,138.958,105.909,-10 f,140,106,-10">Y100.</li>
-<li data-a="p:0.5369" data-m="f,240,106,-10 f,241.042,105.909,-10 f,242.052,105.638,-10 f,243,105.196,-10 f,243.857,104.596,-10 f,244.596,103.857,-10 f,245.196,103,-10 f,245.638,102.052,-10 f,245.909,101.042,-10 f,246,100,-10">X240.</li>
-<li data-a="p:0.6682" data-m="f,246,0,-10 f,245.909,-1.042,-10 f,245.638,-2.052,-10 f,245.196,-3,-10 f,244.596,-3.857,-10 f,243.857,-4.596,-10 f,243,-5.196,-10 f,242.052,-5.638,-10 f,241.042,-5.909,-10 f,240,-6,-10">Y0.</li>
-<li data-a="p:0.9677" data-m="f,0,-6,-10 f,-1.042,-5.909,-10 f,-2.052,-5.638,-10 f,-3,-5.196,-10 f,-3.857,-4.596,-10 f,-4.596,-3.857,-10 f,-5.196,-3,-10 f,-5.638,-2.052,-10 f,-5.909,-1.042,-10 f,-6,-0,-10">X0.</li>
-<li data-a="p:0.9737" data-m="f,-6,5,-10">Y5.</li>
-<li data-a="p:1.0000" data-m="f,-15,-15,-10"><span class="k-g">G40</span> X-15. Y-15.</li>
-<li data-m="r,-15,-15,50"><span class="k-g">G0</span> Z50. <span class="k-g">M9</span></li>
-<li data-m="r,-15,-15,140 e,stop e,hide e,stock"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
+<li data-m="f,-30,80,0"><span class="k-g">G1</span> Z0. F800</li>
+<li data-m="f,270,80,0">X270. F1200</li>
+<li data-m="f,270,50,0">Y50.</li>
+<li data-m="f,-30,50,0">X-30.</li>
+<li data-m="f,-30,20,0">Y20.</li>
+<li data-m="f,270,20,0">X270.</li>
+<li data-m="r,270,20,10"><span class="k-g">G0</span> Z10. <span class="k-g">M9</span></li>
+<li data-m="r,270,20,140 e,stop e,hide e,face"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
+<li><span class="k-g">M01</span></li>
+<li><span class="k-c">(----------)</span></li>
+<li><span class="k-c">(KAPSA)</span></li>
+<li><span class="k-c">(T7 - FREZA D12)</span></li>
+<li class="tc" data-m="e,tc,7"><span class="k-t">N20</span> <span class="k-t">T7</span> <span class="k-g">M06</span></li>
+<li>D7 H7</li>
+<li data-m="e,at,124,50,140 e,show"><span class="k-g">G54</span> <span class="k-g">G0</span> X124. Y50.</li>
+<li data-m="e,spin r,124,50,10"><span class="k-g">G43</span> Z10. S4000 <span class="k-g">M3</span></li>
+<li><span class="k-g">M8</span></li>
+<li data-m="r,124,50,1"><span class="k-g">G0</span> Z1.</li>
+<li data-m="f,123.939,50.695,0.861 f,123.759,51.368,0.722 f,123.464,52,0.583 f,123.064,52.571,0.444 f,122.571,53.064,0.306 f,122,53.464,0.167 f,121.368,53.759,0.028 f,120.695,53.939,-0.111 f,120,54,-0.25 f,119.305,53.939,-0.389 f,118.632,53.759,-0.528 f,118,53.464,-0.667 f,117.429,53.064,-0.806 f,116.936,52.571,-0.944 f,116.536,52,-1.083 f,116.241,51.368,-1.222 f,116.061,50.695,-1.361 f,116,50,-1.5 f,116.061,49.305,-1.639 f,116.241,48.632,-1.778 f,116.536,48,-1.917 f,116.936,47.429,-2.056 f,117.429,46.936,-2.194 f,118,46.536,-2.333 f,118.632,46.241,-2.472 f,119.305,46.061,-2.611 f,120,46,-2.75 f,120.695,46.061,-2.889 f,121.368,46.241,-3.028 f,122,46.536,-3.167 f,122.571,46.936,-3.306 f,123.064,47.429,-3.444 f,123.464,48,-3.583 f,123.759,48.632,-3.722 f,123.939,49.305,-3.861 f,124,50,-4"><span class="k-g">G3</span> X124. Y50. Z-4. I-4. J0. F1000</li>
+<li data-m="f,123.939,50.695,-4.111 f,123.759,51.368,-4.222 f,123.464,52,-4.333 f,123.064,52.571,-4.444 f,122.571,53.064,-4.556 f,122,53.464,-4.667 f,121.368,53.759,-4.778 f,120.695,53.939,-4.889 f,120,54,-5 f,119.305,53.939,-5.111 f,118.632,53.759,-5.222 f,118,53.464,-5.333 f,117.429,53.064,-5.444 f,116.936,52.571,-5.556 f,116.536,52,-5.667 f,116.241,51.368,-5.778 f,116.061,50.695,-5.889 f,116,50,-6 f,116.061,49.305,-6.111 f,116.241,48.632,-6.222 f,116.536,48,-6.333 f,116.936,47.429,-6.444 f,117.429,46.936,-6.556 f,118,46.536,-6.667 f,118.632,46.241,-6.778 f,119.305,46.061,-6.889 f,120,46,-7 f,120.695,46.061,-7.111 f,121.368,46.241,-7.222 f,122,46.536,-7.333 f,122.571,46.936,-7.444 f,123.064,47.429,-7.556 f,123.464,48,-7.667 f,123.759,48.632,-7.778 f,123.939,49.305,-7.889 f,124,50,-8"><span class="k-g">G3</span> X124. Y50. Z-8. I-4. J0.</li>
+<li data-m="f,123.939,50.695,-8 f,123.759,51.368,-8 f,123.464,52,-8 f,123.064,52.571,-8 f,122.571,53.064,-8 f,122,53.464,-8 f,121.368,53.759,-8 f,120.695,53.939,-8 f,120,54,-8 f,119.305,53.939,-8 f,118.632,53.759,-8 f,118,53.464,-8 f,117.429,53.064,-8 f,116.936,52.571,-8 f,116.536,52,-8 f,116.241,51.368,-8 f,116.061,50.695,-8 f,116,50,-8 f,116.061,49.305,-8 f,116.241,48.632,-8 f,116.536,48,-8 f,116.936,47.429,-8 f,117.429,46.936,-8 f,118,46.536,-8 f,118.632,46.241,-8 f,119.305,46.061,-8 f,120,46,-8 f,120.695,46.061,-8 f,121.368,46.241,-8 f,122,46.536,-8 f,122.571,46.936,-8 f,123.064,47.429,-8 f,123.464,48,-8 f,123.759,48.632,-8 f,123.939,49.305,-8 f,124,50,-8"><span class="k-g">G3</span> X124. Y50. I-4. J0.</li>
+<li data-m="f,136,50,-8"><span class="k-g">G1</span> X136. Y50. F800</li>
+<li data-m="f,136,56,-8">Y56.</li>
+<li data-m="f,104,56,-8">X104.</li>
+<li data-m="f,104,44,-8">Y44.</li>
+<li data-m="f,136,44,-8">X136.</li>
+<li data-m="f,136,50,-8">Y50.</li>
+<li data-m="f,144,50,-8"><span class="k-g">G41</span> D7 X150. Y50.</li>
+<li data-m="f,144,62,-8">Y62.</li>
+<li data-m="f,143.97,62.347,-8 f,143.879,62.684,-8 f,143.732,63,-8 f,143.532,63.286,-8 f,143.286,63.532,-8 f,143,63.732,-8 f,142.684,63.879,-8 f,142.347,63.97,-8 f,142,64,-8"><span class="k-g">G3</span> X142. Y70. R8.</li>
+<li data-m="f,98,64,-8"><span class="k-g">G1</span> X98.</li>
+<li data-m="f,97.653,63.97,-8 f,97.316,63.879,-8 f,97,63.732,-8 f,96.714,63.532,-8 f,96.468,63.286,-8 f,96.268,63,-8 f,96.121,62.684,-8 f,96.03,62.347,-8 f,96,62,-8"><span class="k-g">G3</span> X90. Y62. R8.</li>
+<li data-m="f,96,38,-8"><span class="k-g">G1</span> Y38.</li>
+<li data-m="f,96.03,37.653,-8 f,96.121,37.316,-8 f,96.268,37,-8 f,96.468,36.714,-8 f,96.714,36.468,-8 f,97,36.268,-8 f,97.316,36.121,-8 f,97.653,36.03,-8 f,98,36,-8"><span class="k-g">G3</span> X98. Y30. R8.</li>
+<li data-m="f,142,36,-8"><span class="k-g">G1</span> X142.</li>
+<li data-m="f,142.347,36.03,-8 f,142.684,36.121,-8 f,143,36.268,-8 f,143.286,36.468,-8 f,143.532,36.714,-8 f,143.732,37,-8 f,143.879,37.316,-8 f,143.97,37.653,-8 f,144,38,-8"><span class="k-g">G3</span> X150. Y38. R8.</li>
+<li data-m="f,144,50,-8"><span class="k-g">G1</span> Y50.</li>
+<li data-m="f,136,50,-8"><span class="k-g">G40</span> X136. Y50.</li>
+<li data-m="r,136,50,10"><span class="k-g">G0</span> Z10. <span class="k-g">M9</span></li>
+<li data-m="r,136,50,140 e,stop e,hide e,pocket"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
 <li><span class="k-g">M01</span></li>
 <li><span class="k-c">(----------)</span></li>
 <li><span class="k-c">(VRTANIE D6.8)</span></li>
 <li><span class="k-c">(T17 - VRTAK D6.8)</span></li>
-<li class="tc" data-a="r:6.8" data-m="e,tc,17"><span class="k-t">N20</span> <span class="k-t">T17</span> <span class="k-g">M06</span></li>
+<li class="tc" data-m="e,tc,17"><span class="k-t">N30</span> <span class="k-t">T17</span> <span class="k-g">M06</span></li>
 <li>D17 H17</li>
-<li data-m="e,show e,spin r,-15,-15,50"><span class="k-g">G43</span> Z50. S2500 <span class="k-g">M3</span></li>
+<li data-m="e,at,20,80,140 e,show"><span class="k-g">G54</span> <span class="k-g">G0</span> X20. Y80.</li>
+<li data-m="e,spin r,20,80,10"><span class="k-g">G43</span> Z10. S2500 <span class="k-g">M3</span></li>
 <li><span class="k-g">M7</span></li>
-<li data-a="h:0" data-m="r,20,80,50 r,20,80,2 f,20,80,-18 e,h,0 r,20,80,50"><span class="k-g">G73</span> X20. Y80. Z-18. R2. Q3. F300</li>
-<li data-a="h:1" data-m="r,20,20,50 r,20,20,2 f,20,20,-18 e,h,1 r,20,20,50">Y20.</li>
-<li data-a="h:2" data-m="r,80,20,50 r,80,20,2 f,80,20,-33 e,h,2 r,80,20,50">X80. Z-33.</li>
-<li data-a="h:3" data-m="r,160,20,50 r,160,20,2 f,160,20,-33 e,h,3 r,160,20,50">X160.</li>
-<li data-a="h:4" data-m="r,220,20,50 r,220,20,2 f,220,20,-18 e,h,4 r,220,20,50">X220. Z-18.</li>
-<li data-a="h:5" data-m="r,220,80,50 r,220,80,2 f,220,80,-18 e,h,5 r,220,80,50">Y80.</li>
+<li data-m="r,20,80,2 f,20,80,-18 e,h,0 r,20,80,2"><span class="k-g">G99</span> <span class="k-g">G73</span> X20. Y80. Z-18. R2. Q3. F300</li>
+<li data-m="r,20,20,2 f,20,20,-18 e,h,1 r,20,20,2">Y20.</li>
+<li data-m="r,60,50,2 f,60,50,-12 e,h,2 r,60,50,2">X60. Y50. Z-12.</li>
+<li data-m="r,180,50,2 f,180,50,-12 e,h,3 r,180,50,2">X180.</li>
+<li data-m="r,220,20,2 f,220,20,-18 e,h,4 r,220,20,2">X220. Y20. Z-18.</li>
+<li data-m="r,220,80,2 f,220,80,-18 e,h,5 r,220,80,2">Y80.</li>
 <li><span class="k-g">G80</span> <span class="k-g">M9</span></li>
 <li data-m="r,220,80,140 e,stop e,hide"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
 <li><span class="k-g">M01</span></li>
 <li><span class="k-c">(----------)</span></li>
 <li><span class="k-c">(ZAVIT M8)</span></li>
 <li><span class="k-c">(T18 - ZAVITNIK M8)</span></li>
-<li class="tc" data-a="r:8" data-m="e,tc,18"><span class="k-t">N30</span> <span class="k-t">T18</span> <span class="k-g">M06</span></li>
+<li class="tc" data-m="e,tc,18"><span class="k-t">N40</span> <span class="k-t">T18</span> <span class="k-g">M06</span></li>
 <li>D18 H18</li>
-<li data-m="e,show e,spin r,220,80,50"><span class="k-g">G43</span> Z50. S400 <span class="k-g">M3</span></li>
+<li data-m="e,at,20,80,140 e,show"><span class="k-g">G54</span> <span class="k-g">G0</span> X20. Y80.</li>
+<li data-m="e,spin r,20,80,10"><span class="k-g">G43</span> Z10. S400 <span class="k-g">M3</span></li>
 <li><span class="k-g">M8</span></li>
-<li data-a="t:0" data-m="r,20,80,50 r,20,80,5 f,20,80,-16 e,t,0 e,rev f,20,80,5 e,fwd r,20,80,50"><span class="k-g">G84</span> X20. Y80. Z-16. R5. F500</li>
-<li data-a="t:1" data-m="r,20,20,50 r,20,20,5 f,20,20,-16 e,t,1 e,rev f,20,20,5 e,fwd r,20,20,50">Y20.</li>
-<li data-a="t:4" data-m="r,220,20,50 r,220,20,5 f,220,20,-16 e,t,4 e,rev f,220,20,5 e,fwd r,220,20,50">X220.</li>
-<li data-a="t:5" data-m="r,220,80,50 r,220,80,5 f,220,80,-16 e,t,5 e,rev f,220,80,5 e,fwd r,220,80,50">Y80.</li>
+<li data-m="r,20,80,5 f,20,80,-16 e,t,0 e,rev f,20,80,5 e,fwd"><span class="k-g">G99</span> <span class="k-g">G84</span> X20. Y80. Z-16. R5. F500</li>
+<li data-m="r,20,20,5 f,20,20,-16 e,t,1 e,rev f,20,20,5 e,fwd">Y20.</li>
+<li data-m="r,220,20,5 f,220,20,-16 e,t,4 e,rev f,220,20,5 e,fwd">X220.</li>
+<li data-m="r,220,80,5 f,220,80,-16 e,t,5 e,rev f,220,80,5 e,fwd">Y80.</li>
 <li><span class="k-g">G80</span> <span class="k-g">M9</span></li>
-<li data-a="end" data-m="r,220,80,140 e,stop e,hide"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
+<li data-m="r,220,80,140 e,stop e,hide"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
 <li><span class="k-g">M30</span></li>
 <li>%</li>
       </ol></div>
@@ -450,13 +480,13 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
           <dl>
             <dt>Program</dt><dd>O1010</dd>
             <dt>Stroj</dt><dd data-cs="Frézka Fanuc">Fréza Fanuc</dd>
-            <dt>Polotovar</dt><dd>244 × 104 × 30 mm</dd>
+            <dt>Polotovar</dt><dd data-cs="240 × 100 × 31 mm, 1 mm na plošné frézování">240 × 100 × 31 mm, 1 mm na plošné frézovanie</dd>
             <dt>G54</dt><dd data-cs="X0 levý dolní roh, Y0 přední hrana, Z0 horní plocha">X0 ľavý dolný roh, Y0 predná hrana, Z0 horná plocha</dd>
-            <dt data-cs="Upnutí">Upnutie</dt><dd data-cs="centrický svěrák, kus držený za spodní 3 mm">centrický zverák, kus držaný za spodné 3 mm</dd>
+            <dt data-cs="Upnutí">Upnutie</dt><dd data-cs="svěrák za dlouhé strany, kus na podložkách">zverák za dlhé strany, kus na podložkách</dd>
           </dl>
-          <svg viewBox="40 50 548 262" aria-hidden="true"><path class="p" d="M60 70H260V130A20 20 0 0 0 280 150H320A20 20 0 0 0 340 130V70H540V270H60Z"/><circle class="h" cx="100" cy="110" r="6.8"/><circle class="h" cx="100" cy="230" r="6.8"/><circle class="h" cx="220" cy="230" r="6.8"/><circle class="h" cx="380" cy="230" r="6.8"/><circle class="h" cx="500" cy="230" r="6.8"/><circle class="h" cx="500" cy="110" r="6.8"/><g class="z"><circle cx="60" cy="270" r="9"/><path d="M60 261A9 9 0 0 1 69 270H60ZM60 279A9 9 0 0 1 51 270H60Z"/></g><text x="300" y="302" text-anchor="middle">240</text><text x="552" y="175">100</text></svg>
+          <svg viewBox="40 50 548 262" aria-hidden="true"><rect class="p" x="60" y="70" width="480" height="200"/><rect class="k" x="240" y="130" width="120" height="80" rx="16"/><circle class="h" cx="100" cy="110" r="6.8"/><circle class="h" cx="100" cy="230" r="6.8"/><circle class="h" cx="180" cy="170" r="6.8"/><circle class="h" cx="420" cy="170" r="6.8"/><circle class="h" cx="500" cy="230" r="6.8"/><circle class="h" cx="500" cy="110" r="6.8"/><g class="z"><circle cx="60" cy="270" r="9"/><path d="M60 261A9 9 0 0 1 69 270H60ZM60 279A9 9 0 0 1 51 270H60Z"/></g><text x="300" y="302" text-anchor="middle">240</text><text x="552" y="175">100</text></svg>
         </div>
-        <table><thead><tr><th data-cs="Nástroj">Nástroj</th><th data-cs="Popis">Popis</th><th data-cs="Operace">Operácia</th></tr></thead><tbody><tr><td>T7</td><td data-cs="Fréza D12">Fréza D12</td><td data-cs="Obrys">Obrys</td></tr><tr><td>T17</td><td data-cs="Vrták D6,8">Vrták D6,8</td><td data-cs="Vrtání">Vŕtanie</td></tr><tr><td>T18</td><td data-cs="Závitník M8">Závitník M8</td><td data-cs="Závit M8">Závit M8</td></tr></tbody></table>
+        <table><thead><tr><th data-cs="Nástroj">Nástroj</th><th data-cs="Popis">Popis</th><th data-cs="Operace">Operácia</th></tr></thead><tbody><tr><td>T2</td><td data-cs="Čelní fréza D50">Čelná fréza D50</td><td data-cs="Plošné frézování">Plošné frézovanie</td></tr><tr><td>T7</td><td data-cs="Fréza D12">Fréza D12</td><td data-cs="Kapsa">Kapsa</td></tr><tr><td>T17</td><td data-cs="Vrták D6,8">Vrták D6,8</td><td data-cs="Vrtání">Vŕtanie</td></tr><tr><td>T18</td><td data-cs="Závitník M8">Závitník M8</td><td data-cs="Závit M8">Závit M8</td></tr></tbody></table>
       </div>
   </div>
 </section>
@@ -661,45 +691,61 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
     R.reset(); if (want && !done) run();
   }
 
-  /* 2D fallback: the SVG drawing */
+  /* 2D fallback: the SVG drawing, top view of the same moves */
   function make2d() {
-    var svg = fig.querySelector(".ncs-svg"), tp = svg.querySelector(".tp"), tool = svg.querySelector(".tool"), tc = tool.querySelector("circle");
-    var holes = {}, thr = {};
+    var svg = fig.querySelector(".ncs-svg"), tool = svg.querySelector(".tool"), tc = tool.querySelector("circle");
+    var trF = svg.querySelector(".tr-f"), trR = svg.querySelector(".tr-r"), pocket = svg.querySelector(".pocket");
+    var holes = {}, thr = {}, RAD = { 2: 50, 7: 12, 17: 6.8, 18: 8 }, SP = { r: 950, 2: 280, 7: 230, f: 140 };
     [].forEach.call(svg.querySelectorAll(".hole"), function (h) { holes[h.getAttribute("data-i")] = h; });
     [].forEach.call(svg.querySelectorAll(".thr"), function (h) { thr[h.getAttribute("data-i")] = h; });
-    var L = tp.getTotalLength(), pos = { x: 30, y: 300 }, frac = 0, raf, t2;
-    function each(o, f) { for (var k in o) f(o[k]); }
-    function setTool(x, y) { pos.x = x; pos.y = y; tool.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")"); }
-    function setFrac(f) { frac = f; tp.style.strokeDashoffset = (L * (1 - f)).toFixed(1); }
-    function tween(ms, step, cb) { var s = performance.now(); raf = requestAnimationFrame(function f(now) { var k = Math.min(1, (now - s) / ms); step(k); if (k < 1) raf = requestAnimationFrame(f); else cb(); }); }
+    var pos = { x: -30, y: 80 }, id = 2, shown = false, q = [], raf, df = "", dr = "";
+    function sx(x) { return 60 + 2 * x; } function sy(y) { return 270 - 2 * y; }
+    function setTool() { tool.setAttribute("transform", "translate(" + sx(pos.x).toFixed(1) + " " + sy(pos.y).toFixed(1) + ")"); }
+    function seg(k, a, b) {
+      if (Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01) return;
+      var s = "M" + sx(a.x).toFixed(1) + " " + sy(a.y).toFixed(1) + "L" + sx(b.x).toFixed(1) + " " + sy(b.y).toFixed(1);
+      if (k === "r") { dr += s; trR.setAttribute("d", dr); } else { df += s; trF.setAttribute("d", df); }
+    }
+    function ev(e, v) {
+      if (e === "tc") { id = v[0]; shown = false; tool.classList.remove("on"); tc.setAttribute("r", RAD[id] || 10); }
+      else if (e === "at") { pos.x = v[0]; pos.y = v[1]; setTool(); }
+      else if (e === "show") { shown = true; tool.classList.add("on"); setTool(); }
+      else if (e === "hide") { shown = false; tool.classList.remove("on"); }
+      else if (e === "h") holes[v[0]].classList.add("done");
+      else if (e === "t") thr[v[0]].classList.add("done");
+      else if (e === "pocket") pocket.classList.add("done");
+    }
+    function parse(str) { return str ? str.trim().split(/\s+/).map(function (t) { var p = t.split(","); return p[0] === "e" ? { e: p[1], v: p.slice(2).map(Number) } : { k: p[0], x: +p[1], y: +p[2] }; }) : []; }
+    function pump(cb, instant) {
+      while (q.length) {
+        var it = q.shift();
+        if (it.e) { ev(it.e, it.v); continue; }
+        var a = { x: pos.x, y: pos.y }, len = Math.hypot(it.x - a.x, it.y - a.y);
+        if (instant || !shown || len < 0.01) { if (shown) seg(it.k, a, it); pos.x = it.x; pos.y = it.y; setTool(); continue; }
+        (function (it, a, len) {
+          var s0 = performance.now(), ms = len / (it.k === "r" ? SP.r : SP[id] || SP.f) * 1000, last = { x: a.x, y: a.y };
+          raf = requestAnimationFrame(function f(now) {
+            var k = Math.min(1, (now - s0) / ms);
+            pos.x = a.x + (it.x - a.x) * k; pos.y = a.y + (it.y - a.y) * k; setTool();
+            seg(it.k, last, pos); last = { x: pos.x, y: pos.y };
+            if (k < 1) raf = requestAnimationFrame(f); else pump(cb, false);
+          });
+        })(it, a, len);
+        return;
+      }
+      if (cb) cb();
+    }
     return {
       reset: function () {
-        cancelAnimationFrame(raf); clearTimeout(t2);
-        tp.style.strokeDasharray = L.toFixed(1); setFrac(0); tool.classList.remove("on"); setTool(30, 300); tc.setAttribute("r", 12);
-        each(holes, function (h) { h.classList.remove("done"); }); each(thr, function (h) { h.classList.remove("done"); });
+        cancelAnimationFrame(raf); q = []; df = dr = ""; trF.setAttribute("d", ""); trR.setAttribute("d", "");
+        id = 2; shown = false; pos = { x: -30, y: 80 }; tool.classList.remove("on"); tc.setAttribute("r", RAD[2]); setTool();
+        pocket.classList.remove("done");
+        for (var k in holes) holes[k].classList.remove("done"); for (k in thr) thr[k].classList.remove("done");
       },
-      final: function () {
-        tp.style.strokeDasharray = "none"; tp.style.strokeDashoffset = 0; tool.classList.remove("on");
-        each(holes, function (h) { h.classList.add("done"); }); each(thr, function (h) { h.classList.add("done"); });
-      },
+      final: function (ls) { this.reset(); ls.forEach(function (li) { q = parse(li.getAttribute("data-m")); pump(null, true); }); tool.classList.remove("on"); },
       start: function () {}, visible: function () {},
       finish: function () { tool.classList.remove("on"); },
-      step: function (li, cb) {
-        var a = (li.getAttribute("data-a") || "").split(":"), k = a[0], v = a[1];
-        if (k === "p") {
-          var f0 = frac, f1 = +v;
-          tween(Math.max(140, (f1 - f0) * L / 0.7), function (e) { var f = f0 + (f1 - f0) * e, p = tp.getPointAtLength(f * L); setFrac(f); setTool(p.x, p.y); }, cb);
-        } else if (k === "h" || k === "t") {
-          var h = holes[v], x0 = pos.x, y0 = pos.y, x1 = +h.getAttribute("cx"), y1 = +h.getAttribute("cy");
-          tween(180, function (e) { setTool(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e); }, function () { (k === "h" ? h : thr[v]).classList.add("done"); t2 = setTimeout(cb, 150); });
-        } else if (k === "r") {
-          tool.classList.remove("on"); t2 = setTimeout(function () { tc.setAttribute("r", v); if (lines.indexOf(li) > 8) tool.classList.add("on"); t2 = setTimeout(cb, 200); }, 220);
-        } else {
-          if (k === "show") tool.classList.add("on");
-          if (k === "end") tool.classList.remove("on");
-          cb();
-        }
-      }
+      step: function (li, cb) { q = parse(li.getAttribute("data-m")); pump(cb, false); }
     };
   }
 
