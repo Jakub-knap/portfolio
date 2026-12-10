@@ -84,6 +84,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .ncs-svg .pocket.done { fill: rgba(5,7,10,.55); stroke-dasharray: none; }
 .ncs-svg .tr-f { fill: none; stroke: #4DA3FF; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ncs-svg .tr-r { fill: none; stroke: rgba(255,198,41,.6); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.ncs-svg .cf, .ncs-svg .chf { fill: none; stroke: #DCE3EA; stroke-width: 1; opacity: 0; transition: opacity .3s; }
+.ncs-svg .cf.done, .ncs-svg .chf.done { opacity: .75; }
 .ncs-svg .cm { stroke: rgba(127,216,234,.4); stroke-width: 1; }
 .ncs-svg .hole { fill: transparent; stroke: rgba(220,227,234,.42); stroke-width: 1.2; stroke-dasharray: 3 3; transform-box: fill-box; transform-origin: center; transition: fill .25s, stroke .25s; }
 .ncs-svg .hole.done { fill: #07090C; stroke: #DCE3EA; stroke-dasharray: none; animation: nchole .45s ease-out; }
@@ -350,7 +352,9 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
         <rect width="600" height="340" fill="url(#ncgrid)"/>
         <rect class="part" x="60" y="70" width="480" height="200" rx="1"/>
         <rect class="pocket" x="240" y="130" width="120" height="80" rx="16"/>
-        <path class="cm" d="M87 110H113M100 97V123"/><circle class="hole" data-i="0" cx="100" cy="110" r="6.8"/><path class="thr" data-i="0" d="M108 110A8 8 0 1 1 100 102"/><path class="cm" d="M87 230H113M100 217V243"/><circle class="hole" data-i="1" cx="100" cy="230" r="6.8"/><path class="thr" data-i="1" d="M108 230A8 8 0 1 1 100 222"/><path class="cm" d="M167 170H193M180 157V183"/><circle class="hole" data-i="2" cx="180" cy="170" r="6.8"/><path class="cm" d="M407 170H433M420 157V183"/><circle class="hole" data-i="3" cx="420" cy="170" r="6.8"/><path class="cm" d="M487 230H513M500 217V243"/><circle class="hole" data-i="4" cx="500" cy="230" r="6.8"/><path class="thr" data-i="4" d="M508 230A8 8 0 1 1 500 222"/><path class="cm" d="M487 110H513M500 97V123"/><circle class="hole" data-i="5" cx="500" cy="110" r="6.8"/><path class="thr" data-i="5" d="M508 110A8 8 0 1 1 500 102"/>
+        <rect class="cf" data-i="0" x="62" y="72" width="476" height="196"/>
+        <rect class="cf" data-i="1" x="238" y="128" width="124" height="84" rx="18"/>
+        <path class="cm" d="M87 110H113M100 97V123"/><circle class="chf" data-i="0" cx="100" cy="110" r="8.8"/><circle class="hole" data-i="0" cx="100" cy="110" r="6.8"/><path class="thr" data-i="0" d="M108 110A8 8 0 1 1 100 102"/><path class="cm" d="M87 230H113M100 217V243"/><circle class="chf" data-i="1" cx="100" cy="230" r="8.8"/><circle class="hole" data-i="1" cx="100" cy="230" r="6.8"/><path class="thr" data-i="1" d="M108 230A8 8 0 1 1 100 222"/><path class="cm" d="M167 170H193M180 157V183"/><circle class="chf" data-i="2" cx="180" cy="170" r="8.8"/><circle class="hole" data-i="2" cx="180" cy="170" r="6.8"/><path class="cm" d="M407 170H433M420 157V183"/><circle class="chf" data-i="3" cx="420" cy="170" r="8.8"/><circle class="hole" data-i="3" cx="420" cy="170" r="6.8"/><path class="cm" d="M487 230H513M500 217V243"/><circle class="chf" data-i="4" cx="500" cy="230" r="8.8"/><circle class="hole" data-i="4" cx="500" cy="230" r="6.8"/><path class="thr" data-i="4" d="M508 230A8 8 0 1 1 500 222"/><path class="cm" d="M487 110H513M500 97V123"/><circle class="chf" data-i="5" cx="500" cy="110" r="8.8"/><circle class="hole" data-i="5" cx="500" cy="110" r="6.8"/><path class="thr" data-i="5" d="M508 110A8 8 0 1 1 500 102"/>
         <path class="tr-r" d=""/><path class="tr-f" d=""/>
         <g class="zero"><circle cx="60" cy="270" r="7"/><path d="M60 263A7 7 0 0 1 67 270H60ZM60 277A7 7 0 0 1 53 270H60Z"/></g>
         <text class="lbl" x="70" y="296">G54</text>
@@ -367,20 +371,18 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
 <li><span class="k-g">G21</span> <span class="k-g">G90</span> <span class="k-g">G17</span> <span class="k-g">G40</span> <span class="k-g">G49</span> <span class="k-g">G80</span></li>
 <li><span class="k-c">(----------)</span></li>
 <li><span class="k-c">(PLOSNE FREZOVANIE)</span></li>
-<li><span class="k-c">(T2 - CELNA FREZA D50)</span></li>
+<li><span class="k-c">(T2 - CELNA FREZA D80)</span></li>
 <li class="tc" data-m="e,tc,2"><span class="k-t">N10</span> <span class="k-t">T2</span> <span class="k-g">M06</span></li>
 <li>D2 H2</li>
-<li data-m="e,at,-30,80,140 e,show"><span class="k-g">G54</span> <span class="k-g">G0</span> X-30. Y80.</li>
-<li data-m="e,spin r,-30,80,10"><span class="k-g">G43</span> Z10. S2500 <span class="k-g">M3</span></li>
+<li data-m="e,at,-45,75,140 e,show"><span class="k-g">G54</span> <span class="k-g">G0</span> X-45. Y75.</li>
+<li data-m="e,spin r,-45,75,10"><span class="k-g">G43</span> Z10. S1800 <span class="k-g">M3</span></li>
 <li><span class="k-g">M8</span></li>
-<li data-m="f,-30,80,0"><span class="k-g">G1</span> Z0. F800</li>
-<li data-m="f,270,80,0">X270. F1200</li>
-<li data-m="f,270,50,0">Y50.</li>
-<li data-m="f,-30,50,0">X-30.</li>
-<li data-m="f,-30,20,0">Y20.</li>
-<li data-m="f,270,20,0">X270.</li>
-<li data-m="r,270,20,10"><span class="k-g">G0</span> Z10. <span class="k-g">M9</span></li>
-<li data-m="r,270,20,140 e,stop e,hide e,face"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
+<li data-m="f,-45,75,0"><span class="k-g">G1</span> Z0. F800</li>
+<li data-m="f,285,75,0">X285. F1500</li>
+<li data-m="f,285,25,0">Y25.</li>
+<li data-m="f,-45,25,0">X-45.</li>
+<li data-m="r,-45,25,10"><span class="k-g">G0</span> Z10. <span class="k-g">M9</span></li>
+<li data-m="r,-45,25,140 e,stop e,hide e,face"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
 <li><span class="k-g">M01</span></li>
 <li><span class="k-c">(----------)</span></li>
 <li><span class="k-c">(KAPSA)</span></li>
@@ -432,9 +434,50 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
 <li data-m="r,220,80,140 e,stop e,hide"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
 <li><span class="k-g">M01</span></li>
 <li><span class="k-c">(----------)</span></li>
+<li><span class="k-c">(ZRAZENIE HRAN 1X45)</span></li>
+<li><span class="k-c">(T5 - ZRAZAC 90 D10)</span></li>
+<li class="tc" data-m="e,tc,5"><span class="k-t">N40</span> <span class="k-t">T5</span> <span class="k-g">M06</span></li>
+<li>D5 H5</li>
+<li data-m="e,at,-10,-10,140 e,show"><span class="k-g">G54</span> <span class="k-g">G0</span> X-10. Y-10.</li>
+<li data-m="e,spin r,-10,-10,10"><span class="k-g">G43</span> Z10. S4000 <span class="k-g">M3</span></li>
+<li><span class="k-g">M8</span></li>
+<li data-m="r,-10,-10,2"><span class="k-g">G0</span> Z2.</li>
+<li data-m="f,-10,-10,-1"><span class="k-g">G1</span> Z-1. F800</li>
+<li data-m="f,0,5,-1"><span class="k-g">G41</span> D5 X0. Y5.</li>
+<li data-m="f,0,100,-1">Y100.</li>
+<li data-m="f,240,100,-1">X240.</li>
+<li data-m="f,240,0,-1">Y0.</li>
+<li data-m="f,0,0,-1">X0.</li>
+<li data-m="f,0,5,-1">Y5.</li>
+<li data-m="f,-10,-10,-1 e,cf,0"><span class="k-g">G40</span> X-10. Y-10.</li>
+<li data-m="r,-10,-10,2"><span class="k-g">G0</span> Z2.</li>
+<li data-m="r,120,50,2">X120. Y50.</li>
+<li data-m="f,120,50,-1"><span class="k-g">G1</span> Z-1. F300</li>
+<li data-m="f,150,50,-1"><span class="k-g">G41</span> D5 X150. Y50. F800</li>
+<li data-m="f,150,62,-1">Y62.</li>
+<li data-m="f,149.878,63.389,-1 f,149.518,64.736,-1 f,148.928,66,-1 f,148.128,67.142,-1 f,147.142,68.128,-1 f,146,68.928,-1 f,144.736,69.518,-1 f,143.389,69.878,-1 f,142,70,-1"><span class="k-g">G3</span> X142. Y70. R8.</li>
+<li data-m="f,98,70,-1"><span class="k-g">G1</span> X98.</li>
+<li data-m="f,96.611,69.878,-1 f,95.264,69.518,-1 f,94,68.928,-1 f,92.858,68.128,-1 f,91.872,67.142,-1 f,91.072,66,-1 f,90.482,64.736,-1 f,90.122,63.389,-1 f,90,62,-1"><span class="k-g">G3</span> X90. Y62. R8.</li>
+<li data-m="f,90,38,-1"><span class="k-g">G1</span> Y38.</li>
+<li data-m="f,90.122,36.611,-1 f,90.482,35.264,-1 f,91.072,34,-1 f,91.872,32.858,-1 f,92.858,31.872,-1 f,94,31.072,-1 f,95.264,30.482,-1 f,96.611,30.122,-1 f,98,30,-1"><span class="k-g">G3</span> X98. Y30. R8.</li>
+<li data-m="f,142,30,-1"><span class="k-g">G1</span> X142.</li>
+<li data-m="f,143.389,30.122,-1 f,144.736,30.482,-1 f,146,31.072,-1 f,147.142,31.872,-1 f,148.128,32.858,-1 f,148.928,34,-1 f,149.518,35.264,-1 f,149.878,36.611,-1 f,150,38,-1"><span class="k-g">G3</span> X150. Y38. R8.</li>
+<li data-m="f,150,50,-1"><span class="k-g">G1</span> Y50.</li>
+<li data-m="f,120,50,-1 e,cf,1"><span class="k-g">G40</span> X120. Y50.</li>
+<li data-m="r,120,50,2"><span class="k-g">G0</span> Z2.</li>
+<li data-m="r,20,80,2 f,20,80,-4.4 e,ch,0 r,20,80,2"><span class="k-g">G99</span> <span class="k-g">G81</span> X20. Y80. Z-4.4 R2. F300</li>
+<li data-m="r,20,20,2 f,20,20,-4.4 e,ch,1 r,20,20,2">Y20.</li>
+<li data-m="r,60,50,2 f,60,50,-4.4 e,ch,2 r,60,50,2">X60. Y50.</li>
+<li data-m="r,180,50,2 f,180,50,-4.4 e,ch,3 r,180,50,2">X180.</li>
+<li data-m="r,220,20,2 f,220,20,-4.4 e,ch,4 r,220,20,2">X220. Y20.</li>
+<li data-m="r,220,80,2 f,220,80,-4.4 e,ch,5 r,220,80,2">Y80.</li>
+<li><span class="k-g">G80</span> <span class="k-g">M9</span></li>
+<li data-m="r,220,80,140 e,stop e,hide"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
+<li><span class="k-g">M01</span></li>
+<li><span class="k-c">(----------)</span></li>
 <li><span class="k-c">(ZAVIT M8)</span></li>
 <li><span class="k-c">(T18 - ZAVITNIK M8)</span></li>
-<li class="tc" data-m="e,tc,18"><span class="k-t">N40</span> <span class="k-t">T18</span> <span class="k-g">M06</span></li>
+<li class="tc" data-m="e,tc,18"><span class="k-t">N50</span> <span class="k-t">T18</span> <span class="k-g">M06</span></li>
 <li>D18 H18</li>
 <li data-m="e,at,20,80,140 e,show"><span class="k-g">G54</span> <span class="k-g">G0</span> X20. Y80.</li>
 <li data-m="e,spin r,20,80,10"><span class="k-g">G43</span> Z10. S400 <span class="k-g">M3</span></li>
@@ -511,7 +554,7 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
           </dl>
           <svg viewBox="40 50 548 262" aria-hidden="true"><rect class="p" x="60" y="70" width="480" height="200"/><rect class="k" x="240" y="130" width="120" height="80" rx="16"/><circle class="h" cx="100" cy="110" r="6.8"/><circle class="h" cx="100" cy="230" r="6.8"/><circle class="h" cx="180" cy="170" r="6.8"/><circle class="h" cx="420" cy="170" r="6.8"/><circle class="h" cx="500" cy="230" r="6.8"/><circle class="h" cx="500" cy="110" r="6.8"/><g class="z"><circle cx="60" cy="270" r="9"/><path d="M60 261A9 9 0 0 1 69 270H60ZM60 279A9 9 0 0 1 51 270H60Z"/></g><text x="300" y="302" text-anchor="middle">240</text><text x="552" y="175">100</text></svg>
         </div>
-        <table><thead><tr><th data-cs="Nástroj">Nástroj</th><th data-cs="Popis">Popis</th><th data-cs="Operace">Operácia</th></tr></thead><tbody><tr><td>T2</td><td data-cs="Čelní fréza D50">Čelná fréza D50</td><td data-cs="Plošné frézování">Plošné frézovanie</td></tr><tr><td>T7</td><td data-cs="Fréza D12">Fréza D12</td><td data-cs="Kapsa">Kapsa</td></tr><tr><td>T17</td><td data-cs="Vrták D6,8">Vrták D6,8</td><td data-cs="Vrtání">Vŕtanie</td></tr><tr><td>T18</td><td data-cs="Závitník M8">Závitník M8</td><td data-cs="Závit M8">Závit M8</td></tr></tbody></table>
+        <table><thead><tr><th data-cs="Nástroj">Nástroj</th><th data-cs="Popis">Popis</th><th data-cs="Operace">Operácia</th></tr></thead><tbody><tr><td>T2</td><td data-cs="Čelní fréza D80">Čelná fréza D80</td><td data-cs="Plošné frézování">Plošné frézovanie</td></tr><tr><td>T7</td><td data-cs="Fréza D12">Fréza D12</td><td data-cs="Kapsa">Kapsa</td></tr><tr><td>T17</td><td data-cs="Vrták D6,8">Vrták D6,8</td><td data-cs="Vrtání">Vŕtanie</td></tr><tr><td>T5</td><td data-cs="Srážeč 90° D10">Zrážač 90° D10</td><td data-cs="Sražení hran 1×45°">Zrazenie hrán 1×45°</td></tr><tr><td>T18</td><td data-cs="Závitník M8">Závitník M8</td><td data-cs="Závit M8">Závit M8</td></tr></tbody></table>
       </div>
   </div>
 </section>
@@ -718,10 +761,12 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
   function make2d() {
     var svg = fig.querySelector(".ncs-svg"), tool = svg.querySelector(".tool"), tc = tool.querySelector("circle");
     var trF = svg.querySelector(".tr-f"), trR = svg.querySelector(".tr-r"), pocket = svg.querySelector(".pocket");
-    var holes = {}, thr = {}, RAD = { 2: 50, 7: 12, 17: 6.8, 18: 8 }, SP = { r: 950, 2: 280, 7: 230, f: 140 };
+    var holes = {}, thr = {}, cf = {}, chf = {}, RAD = { 2: 80, 7: 12, 17: 6.8, 5: 10, 18: 8 }, SP = { r: 950, 2: 300, 7: 230, 5: 230, f: 140 };
     [].forEach.call(svg.querySelectorAll(".hole"), function (h) { holes[h.getAttribute("data-i")] = h; });
     [].forEach.call(svg.querySelectorAll(".thr"), function (h) { thr[h.getAttribute("data-i")] = h; });
-    var pos = { x: -30, y: 80 }, id = 2, shown = false, q = [], raf, df = "", dr = "";
+    [].forEach.call(svg.querySelectorAll(".cf"), function (h) { cf[h.getAttribute("data-i")] = h; });
+    [].forEach.call(svg.querySelectorAll(".chf"), function (h) { chf[h.getAttribute("data-i")] = h; });
+    var pos = { x: -45, y: 75 }, id = 2, shown = false, q = [], raf, df = "", dr = "";
     function sx(x) { return 60 + 2 * x; } function sy(y) { return 270 - 2 * y; }
     function setTool() { tool.setAttribute("transform", "translate(" + sx(pos.x).toFixed(1) + " " + sy(pos.y).toFixed(1) + ")"); }
     function seg(k, a, b) {
@@ -737,6 +782,8 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
       else if (e === "h") holes[v[0]].classList.add("done");
       else if (e === "t") thr[v[0]].classList.add("done");
       else if (e === "pocket") pocket.classList.add("done");
+      else if (e === "cf") cf[v[0]].classList.add("done");
+      else if (e === "ch") chf[v[0]].classList.add("done");
     }
     function parse(str) { return str ? str.trim().split(/\s+/).map(function (t) { var p = t.split(","); return p[0] === "e" ? { e: p[1], v: p.slice(2).map(Number) } : { k: p[0], x: +p[1], y: +p[2] }; }) : []; }
     function pump(cb, instant) {
@@ -761,9 +808,10 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
     return {
       reset: function () {
         cancelAnimationFrame(raf); q = []; df = dr = ""; trF.setAttribute("d", ""); trR.setAttribute("d", "");
-        id = 2; shown = false; pos = { x: -30, y: 80 }; tool.classList.remove("on"); tc.setAttribute("r", RAD[2]); setTool();
+        id = 2; shown = false; pos = { x: -45, y: 75 }; tool.classList.remove("on"); tc.setAttribute("r", RAD[2]); setTool();
         pocket.classList.remove("done");
         for (var k in holes) holes[k].classList.remove("done"); for (k in thr) thr[k].classList.remove("done");
+        for (k in cf) cf[k].classList.remove("done"); for (k in chf) chf[k].classList.remove("done");
       },
       final: function (ls) { this.reset(); ls.forEach(function (li) { q = parse(li.getAttribute("data-m")); pump(null, true); }); tool.classList.remove("on"); },
       start: function () {}, visible: function () {},
