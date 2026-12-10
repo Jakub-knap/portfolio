@@ -245,6 +245,21 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
 
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .ncs-svg .hole.done, .ncs.run .ncs-run { animation: none; } .ncl { transition: none; } }
 
+/* 3D view */
+.ncs-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.ncs-3d:active { cursor: grabbing; }
+.ncs.is3d .ncs-svg { visibility: hidden; }
+.ncs-leg, .ncs-drag { display: none; position: absolute; z-index: 1; pointer-events: none; font: 600 12px/1 var(--sans); color: var(--muted); }
+.ncs.is3d .ncs-leg, .ncs.is3d .ncs-drag { display: flex; }
+.ncs-leg { left: 14px; top: 14px; gap: 14px; }
+.ncs-leg b, .ncs-drag b { font-weight: 600; }
+.ncs-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.ncs-leg i { width: 14px; height: 3px; border-radius: 2px; }
+.ncs-leg .lf { background: #4DA3FF; } .ncs-leg .lr { background: #FFC629; opacity: .7; }
+.ncs-drag { right: 14px; bottom: 12px; align-items: center; gap: 6px; }
+.ncs-drag svg { width: 16px; height: 16px; }
+@media (min-width: 900px) { .ncs-leg { left: 22px; top: 20px; } .ncs-drag { right: 22px; bottom: 18px; } }
+
 /* shared: header with window switch, form topic chips */
 .top { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "brand . right" "win win win"; align-items: center; gap: 12px 14px; padding: 14px 0 6px; }
 .top .brand { grid-area: brand; white-space: nowrap; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
@@ -323,6 +338,8 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
         <text class="lbl" x="70" y="304">G54</text>
         <g class="tool" transform="translate(30 300)"><circle r="12"/><path d="M-4 0H4M0-4V4"/></g>
       </svg>
+      <div class="ncs-leg" aria-hidden="true"><span><i class="lf"></i><b data-cs="řez">rez</b></span><span><i class="lr"></i><b data-cs="rychloposuv">rýchloposuv</b></span></div>
+      <div class="ncs-drag" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 4L2 8l3 4M11 4l3 4-3 4M2 8h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-cs="Tažením otočíte">Potiahnutím otočíte</b></div>
     </div>
     <div class="ncs-prog">
       <div class="ncs-bar"><span>O1010</span><span class="ncs-run" aria-hidden="true"></span><span>Fanuc</span></div>
@@ -333,57 +350,57 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
 <li><span class="k-c">(----------)</span></li>
 <li><span class="k-c">(OBRYS)</span></li>
 <li><span class="k-c">(T7 - FREZA D12)</span></li>
-<li class="tc" data-a="r:12"><span class="k-t">N10</span> <span class="k-t">T7</span> <span class="k-g">M06</span></li>
+<li class="tc" data-a="r:12" data-m="e,tc,7"><span class="k-t">N10</span> <span class="k-t">T7</span> <span class="k-g">M06</span></li>
 <li>D7 H7</li>
-<li data-a="show"><span class="k-g">G54</span> <span class="k-g">G0</span> X-15. Y-15.</li>
-<li><span class="k-g">G43</span> Z50. S4000 <span class="k-g">M3</span></li>
+<li data-a="show" data-m="e,at,-15,-15,140 e,show"><span class="k-g">G54</span> <span class="k-g">G0</span> X-15. Y-15.</li>
+<li data-m="e,spin r,-15,-15,50"><span class="k-g">G43</span> Z50. S4000 <span class="k-g">M3</span></li>
 <li><span class="k-g">M8</span></li>
-<li><span class="k-g">G1</span> Z-10. F1000</li>
-<li data-a="p:0.0263"><span class="k-g">G41</span> D7 X0. Y5. F600</li>
-<li data-a="p:0.1517">Y100.</li>
-<li data-a="p:0.2831">X100.</li>
-<li data-a="p:0.3191">Y70.</li>
-<li data-a="p:0.3266"><span class="k-g">G3</span> X110. Y60. R10.</li>
-<li data-a="p:0.3506">X130.</li>
-<li data-a="p:0.3582"><span class="k-g">G3</span> X140. Y70. R10.</li>
-<li data-a="p:0.4055">Y100.</li>
-<li data-a="p:0.5369">X240.</li>
-<li data-a="p:0.6682">Y0.</li>
-<li data-a="p:0.9677">X0.</li>
-<li data-a="p:0.9737">Y5.</li>
-<li data-a="p:1.0000"><span class="k-g">G40</span> X-15. Y-15.</li>
-<li><span class="k-g">G0</span> Z50. <span class="k-g">M9</span></li>
-<li><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
+<li data-m="f,-15,-15,-10"><span class="k-g">G1</span> Z-10. F1000</li>
+<li data-a="p:0.0263" data-m="f,-6,5,-10"><span class="k-g">G41</span> D7 X0. Y5. F600</li>
+<li data-a="p:0.1517" data-m="f,-6,100,-10 f,-5.909,101.042,-10 f,-5.638,102.052,-10 f,-5.196,103,-10 f,-4.596,103.857,-10 f,-3.857,104.596,-10 f,-3,105.196,-10 f,-2.052,105.638,-10 f,-1.042,105.909,-10 f,0,106,-10">Y100.</li>
+<li data-a="p:0.2831" data-m="f,100,106,-10 f,101.042,105.909,-10 f,102.052,105.638,-10 f,103,105.196,-10 f,103.857,104.596,-10 f,104.596,103.857,-10 f,105.196,103,-10 f,105.638,102.052,-10 f,105.909,101.042,-10 f,106,100,-10">X100.</li>
+<li data-a="p:0.3191" data-m="f,106,70,-10">Y70.</li>
+<li data-a="p:0.3266" data-m="f,106.061,69.305,-10 f,106.241,68.632,-10 f,106.536,68,-10 f,106.936,67.429,-10 f,107.429,66.936,-10 f,108,66.536,-10 f,108.632,66.241,-10 f,109.305,66.061,-10 f,110,66,-10"><span class="k-g">G3</span> X110. Y60. R10.</li>
+<li data-a="p:0.3506" data-m="f,130,66,-10">X130.</li>
+<li data-a="p:0.3582" data-m="f,130.695,66.061,-10 f,131.368,66.241,-10 f,132,66.536,-10 f,132.571,66.936,-10 f,133.064,67.429,-10 f,133.464,68,-10 f,133.759,68.632,-10 f,133.939,69.305,-10 f,134,70,-10"><span class="k-g">G3</span> X140. Y70. R10.</li>
+<li data-a="p:0.4055" data-m="f,134,100,-10 f,134.091,101.042,-10 f,134.362,102.052,-10 f,134.804,103,-10 f,135.404,103.857,-10 f,136.143,104.596,-10 f,137,105.196,-10 f,137.948,105.638,-10 f,138.958,105.909,-10 f,140,106,-10">Y100.</li>
+<li data-a="p:0.5369" data-m="f,240,106,-10 f,241.042,105.909,-10 f,242.052,105.638,-10 f,243,105.196,-10 f,243.857,104.596,-10 f,244.596,103.857,-10 f,245.196,103,-10 f,245.638,102.052,-10 f,245.909,101.042,-10 f,246,100,-10">X240.</li>
+<li data-a="p:0.6682" data-m="f,246,0,-10 f,245.909,-1.042,-10 f,245.638,-2.052,-10 f,245.196,-3,-10 f,244.596,-3.857,-10 f,243.857,-4.596,-10 f,243,-5.196,-10 f,242.052,-5.638,-10 f,241.042,-5.909,-10 f,240,-6,-10">Y0.</li>
+<li data-a="p:0.9677" data-m="f,0,-6,-10 f,-1.042,-5.909,-10 f,-2.052,-5.638,-10 f,-3,-5.196,-10 f,-3.857,-4.596,-10 f,-4.596,-3.857,-10 f,-5.196,-3,-10 f,-5.638,-2.052,-10 f,-5.909,-1.042,-10 f,-6,-0,-10">X0.</li>
+<li data-a="p:0.9737" data-m="f,-6,5,-10">Y5.</li>
+<li data-a="p:1.0000" data-m="f,-15,-15,-10"><span class="k-g">G40</span> X-15. Y-15.</li>
+<li data-m="r,-15,-15,50"><span class="k-g">G0</span> Z50. <span class="k-g">M9</span></li>
+<li data-m="r,-15,-15,140 e,stop e,hide e,stock"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
 <li><span class="k-g">M01</span></li>
 <li><span class="k-c">(----------)</span></li>
 <li><span class="k-c">(VRTANIE D6.8)</span></li>
 <li><span class="k-c">(T17 - VRTAK D6.8)</span></li>
-<li class="tc" data-a="r:6.8"><span class="k-t">N20</span> <span class="k-t">T17</span> <span class="k-g">M06</span></li>
+<li class="tc" data-a="r:6.8" data-m="e,tc,17"><span class="k-t">N20</span> <span class="k-t">T17</span> <span class="k-g">M06</span></li>
 <li>D17 H17</li>
-<li><span class="k-g">G43</span> Z50. S2500 <span class="k-g">M3</span></li>
+<li data-m="e,show e,spin r,-15,-15,50"><span class="k-g">G43</span> Z50. S2500 <span class="k-g">M3</span></li>
 <li><span class="k-g">M7</span></li>
-<li data-a="h:0"><span class="k-g">G73</span> X20. Y80. Z-18. R2. Q3. F300</li>
-<li data-a="h:1">Y20.</li>
-<li data-a="h:2">X80. Z-33.</li>
-<li data-a="h:3">X160.</li>
-<li data-a="h:4">X220. Z-18.</li>
-<li data-a="h:5">Y80.</li>
+<li data-a="h:0" data-m="r,20,80,50 r,20,80,2 f,20,80,-18 e,h,0 r,20,80,50"><span class="k-g">G73</span> X20. Y80. Z-18. R2. Q3. F300</li>
+<li data-a="h:1" data-m="r,20,20,50 r,20,20,2 f,20,20,-18 e,h,1 r,20,20,50">Y20.</li>
+<li data-a="h:2" data-m="r,80,20,50 r,80,20,2 f,80,20,-33 e,h,2 r,80,20,50">X80. Z-33.</li>
+<li data-a="h:3" data-m="r,160,20,50 r,160,20,2 f,160,20,-33 e,h,3 r,160,20,50">X160.</li>
+<li data-a="h:4" data-m="r,220,20,50 r,220,20,2 f,220,20,-18 e,h,4 r,220,20,50">X220. Z-18.</li>
+<li data-a="h:5" data-m="r,220,80,50 r,220,80,2 f,220,80,-18 e,h,5 r,220,80,50">Y80.</li>
 <li><span class="k-g">G80</span> <span class="k-g">M9</span></li>
-<li><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
+<li data-m="r,220,80,140 e,stop e,hide"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
 <li><span class="k-g">M01</span></li>
 <li><span class="k-c">(----------)</span></li>
 <li><span class="k-c">(ZAVIT M8)</span></li>
 <li><span class="k-c">(T18 - ZAVITNIK M8)</span></li>
-<li class="tc" data-a="r:8"><span class="k-t">N30</span> <span class="k-t">T18</span> <span class="k-g">M06</span></li>
+<li class="tc" data-a="r:8" data-m="e,tc,18"><span class="k-t">N30</span> <span class="k-t">T18</span> <span class="k-g">M06</span></li>
 <li>D18 H18</li>
-<li><span class="k-g">G43</span> Z50. S400 <span class="k-g">M3</span></li>
+<li data-m="e,show e,spin r,220,80,50"><span class="k-g">G43</span> Z50. S400 <span class="k-g">M3</span></li>
 <li><span class="k-g">M8</span></li>
-<li data-a="t:0"><span class="k-g">G84</span> X20. Y80. Z-16. R5. F500</li>
-<li data-a="t:1">Y20.</li>
-<li data-a="t:4">X220.</li>
-<li data-a="t:5">Y80.</li>
+<li data-a="t:0" data-m="r,20,80,50 r,20,80,5 f,20,80,-16 e,t,0 e,rev f,20,80,5 e,fwd r,20,80,50"><span class="k-g">G84</span> X20. Y80. Z-16. R5. F500</li>
+<li data-a="t:1" data-m="r,20,20,50 r,20,20,5 f,20,20,-16 e,t,1 e,rev f,20,20,5 e,fwd r,20,20,50">Y20.</li>
+<li data-a="t:4" data-m="r,220,20,50 r,220,20,5 f,220,20,-16 e,t,4 e,rev f,220,20,5 e,fwd r,220,20,50">X220.</li>
+<li data-a="t:5" data-m="r,220,80,50 r,220,80,5 f,220,80,-16 e,t,5 e,rev f,220,80,5 e,fwd r,220,80,50">Y80.</li>
 <li><span class="k-g">G80</span> <span class="k-g">M9</span></li>
-<li data-a="end"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
+<li data-a="end" data-m="r,220,80,140 e,stop e,hide"><span class="k-g">G49</span> <span class="k-g">G53</span> Z0.</li>
 <li><span class="k-g">M30</span></li>
 <li>%</li>
       </ol></div>
@@ -613,60 +630,95 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
   els.forEach(function (e) { io.observe(e); });
 })();
-/* CNC screen: one run of the sample program when it comes into view */
+/* CNC screen: runs the sample program line by line. 3D view (WebGL) when the device can, the 2D drawing otherwise. */
 (function () {
   var fig = document.getElementById("nc"); if (!fig) return;
-  var svg = fig.querySelector(".ncs-svg"), tp = svg.querySelector(".tp"), tool = svg.querySelector(".tool"), tc = tool.querySelector("circle");
-  var view = fig.querySelector(".ncs-view"), list = fig.querySelector(".ncl"), lines = [].slice.call(list.children), again = document.getElementById("nc-start");
-  var holes = {}, thr = {};
-  [].forEach.call(svg.querySelectorAll(".hole"), function (h) { holes[h.getAttribute("data-i")] = h; });
-  [].forEach.call(svg.querySelectorAll(".thr"), function (h) { thr[h.getAttribute("data-i")] = h; });
-  var L = tp.getTotalLength(), LH = 22, pos = { x: 30, y: 300 }, frac = 0, idx = 0, off = 0, timer, raf, running = false;
-  var still = !("IntersectionObserver" in window) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  function each(o, f) { for (var k in o) f(o[k]); }
-  function setTool(x, y) { pos.x = x; pos.y = y; tool.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")"); }
-  function setFrac(f) { frac = f; tp.style.strokeDashoffset = (L * (1 - f)).toFixed(1); }
+  var view = fig.querySelector(".ncs-view"), list = fig.querySelector(".ncl"), lines = [].slice.call(list.children), btn = document.getElementById("nc-start");
+  var LH = 22, idx = 0, off = 0, timer, running = false, R = null, want = false, done = false;
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var hasIO = "IntersectionObserver" in window;
+
   function follow(i) { off = Math.max(0, Math.min(i * LH - view.clientHeight * 0.4, list.offsetHeight - view.clientHeight)); list.style.transform = "translateY(" + (-off) + "px)"; }
-  function tween(ms, step, done) { var t0 = performance.now(); raf = requestAnimationFrame(function f(now) { var k = Math.min(1, (now - t0) / ms); step(k); if (k < 1) raf = requestAnimationFrame(f); else done(); }); }
-  function finalState() {
-    fig.classList.add("static"); tp.style.strokeDasharray = "none"; tp.style.strokeDashoffset = 0; tool.classList.remove("on");
-    each(holes, function (h) { h.classList.add("done"); }); each(thr, function (h) { h.classList.add("done"); });
-  }
-  if (still) { finalState(); again.hidden = true; return; }
-  function reset() {
-    fig.classList.remove("static"); list.style.transform = ""; view.scrollTop = 0; off = 0;
-    tp.style.strokeDasharray = L.toFixed(1); setFrac(0); tool.classList.remove("on"); setTool(30, 300); tc.setAttribute("r", 12);
-    each(holes, function (h) { h.classList.remove("done"); }); each(thr, function (h) { h.classList.remove("done"); });
-    lines.forEach(function (l) { l.classList.remove("on"); });
-  }
-  function finish() {
-    running = false; fig.classList.remove("run"); tool.classList.remove("on");
-    fig.classList.add("static"); list.style.transform = ""; view.scrollTop = off; again.disabled = false;
-  }
   function next() {
     if (idx > 0) lines[idx - 1].classList.remove("on");
     if (idx >= lines.length) return finish();
-    var li = lines[idx++], a = (li.getAttribute("data-a") || "").split(":"), k = a[0], v = a[1];
-    li.classList.add("on"); follow(idx - 1);
-    if (k === "p") {
-      var f0 = frac, f1 = +v;
-      tween(Math.max(140, (f1 - f0) * L / 0.7), function (e) { var f = f0 + (f1 - f0) * e, p = tp.getPointAtLength(f * L); setFrac(f); setTool(p.x, p.y); }, next);
-    } else if (k === "h" || k === "t") {
-      var h = holes[v], x0 = pos.x, y0 = pos.y, x1 = +h.getAttribute("cx"), y1 = +h.getAttribute("cy");
-      tween(180, function (e) { setTool(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e); }, function () { (k === "h" ? h : thr[v]).classList.add("done"); timer = setTimeout(next, 150); });
-    } else if (k === "r") {
-      tool.classList.remove("on"); timer = setTimeout(function () { tc.setAttribute("r", v); if (idx > 8) tool.classList.add("on"); timer = setTimeout(next, 200); }, 220);
-    } else {
-      if (k === "show") tool.classList.add("on");
-      if (k === "end") tool.classList.remove("on");
-      timer = setTimeout(next, li.textContent.charAt(0) === "(" ? 50 : 75);
-    }
+    var li = lines[idx++]; li.classList.add("on"); follow(idx - 1);
+    R.step(li, function () { timer = setTimeout(next, li.textContent.charAt(0) === "(" ? 35 : 50); });
   }
-  function run() { if (running) return; running = true; reset(); fig.classList.add("run"); again.disabled = true; idx = 0; next(); }
-  reset();
-  again.addEventListener("click", run);
-  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.35 });
-  io.observe(fig);
+  function finish() { running = false; done = true; fig.classList.remove("run"); fig.classList.add("static"); list.style.transform = ""; view.scrollTop = off; btn.disabled = false; R.finish(); }
+  function run() {
+    if (running || !R) return;
+    running = true; clearTimeout(timer);
+    fig.classList.remove("static"); list.style.transform = ""; view.scrollTop = 0; off = 0;
+    lines.forEach(function (l) { l.classList.remove("on"); });
+    R.reset(); R.start(); fig.classList.add("run"); btn.disabled = true; idx = 0; next();
+  }
+  btn.addEventListener("click", run);
+
+  function ready(r) {
+    R = r;
+    if (reduce || !hasIO) { R.final(lines); fig.classList.add("static"); btn.hidden = true; return; }
+    R.reset(); if (want && !done) run();
+  }
+
+  /* 2D fallback: the SVG drawing */
+  function make2d() {
+    var svg = fig.querySelector(".ncs-svg"), tp = svg.querySelector(".tp"), tool = svg.querySelector(".tool"), tc = tool.querySelector("circle");
+    var holes = {}, thr = {};
+    [].forEach.call(svg.querySelectorAll(".hole"), function (h) { holes[h.getAttribute("data-i")] = h; });
+    [].forEach.call(svg.querySelectorAll(".thr"), function (h) { thr[h.getAttribute("data-i")] = h; });
+    var L = tp.getTotalLength(), pos = { x: 30, y: 300 }, frac = 0, raf, t2;
+    function each(o, f) { for (var k in o) f(o[k]); }
+    function setTool(x, y) { pos.x = x; pos.y = y; tool.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")"); }
+    function setFrac(f) { frac = f; tp.style.strokeDashoffset = (L * (1 - f)).toFixed(1); }
+    function tween(ms, step, cb) { var s = performance.now(); raf = requestAnimationFrame(function f(now) { var k = Math.min(1, (now - s) / ms); step(k); if (k < 1) raf = requestAnimationFrame(f); else cb(); }); }
+    return {
+      reset: function () {
+        cancelAnimationFrame(raf); clearTimeout(t2);
+        tp.style.strokeDasharray = L.toFixed(1); setFrac(0); tool.classList.remove("on"); setTool(30, 300); tc.setAttribute("r", 12);
+        each(holes, function (h) { h.classList.remove("done"); }); each(thr, function (h) { h.classList.remove("done"); });
+      },
+      final: function () {
+        tp.style.strokeDasharray = "none"; tp.style.strokeDashoffset = 0; tool.classList.remove("on");
+        each(holes, function (h) { h.classList.add("done"); }); each(thr, function (h) { h.classList.add("done"); });
+      },
+      start: function () {}, visible: function () {},
+      finish: function () { tool.classList.remove("on"); },
+      step: function (li, cb) {
+        var a = (li.getAttribute("data-a") || "").split(":"), k = a[0], v = a[1];
+        if (k === "p") {
+          var f0 = frac, f1 = +v;
+          tween(Math.max(140, (f1 - f0) * L / 0.7), function (e) { var f = f0 + (f1 - f0) * e, p = tp.getPointAtLength(f * L); setFrac(f); setTool(p.x, p.y); }, cb);
+        } else if (k === "h" || k === "t") {
+          var h = holes[v], x0 = pos.x, y0 = pos.y, x1 = +h.getAttribute("cx"), y1 = +h.getAttribute("cy");
+          tween(180, function (e) { setTool(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e); }, function () { (k === "h" ? h : thr[v]).classList.add("done"); t2 = setTimeout(cb, 150); });
+        } else if (k === "r") {
+          tool.classList.remove("on"); t2 = setTimeout(function () { tc.setAttribute("r", v); if (lines.indexOf(li) > 8) tool.classList.add("on"); t2 = setTimeout(cb, 200); }, 220);
+        } else {
+          if (k === "show") tool.classList.add("on");
+          if (k === "end") tool.classList.remove("on");
+          cb();
+        }
+      }
+    };
+  }
+
+  function webgl() { try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }
+  function use2d() { if (!R) ready(make2d()); }
+
+  if (hasIO) {
+    var io = new IntersectionObserver(function (es) {
+      var e = es[es.length - 1], vis = e.isIntersecting;
+      if (R) R.visible(vis);
+      if (vis && e.intersectionRatio >= 0.3 && !want) { want = true; if (R && !done && !reduce) run(); }
+    }, { threshold: [0, 0.3] });
+    io.observe(fig);
+  }
+  if (webgl()) {
+    import("/js/nc3d.js").then(function (m) {
+      try { ready(m.create(fig)); } catch (e) { fig.classList.remove("is3d"); var c = fig.querySelector(".ncs-3d"); if (c) c.remove(); use2d(); }
+    }, use2d);
+  } else use2d();
 })();
 </script>
 </body>
