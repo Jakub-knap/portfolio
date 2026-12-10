@@ -515,6 +515,8 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
   txt.forEach(function (e) { e.setAttribute("data-sk", e.innerHTML); });
   var aria = [].slice.call(document.querySelectorAll("[data-cs-aria]"));
   aria.forEach(function (e) { e.setAttribute("data-sk-aria", e.getAttribute("aria-label")); });
+  var alts = [].slice.call(document.querySelectorAll("[data-cs-alt]"));
+  alts.forEach(function (e) { e.setAttribute("data-sk-alt", e.getAttribute("alt")); });
   var mails = [].slice.call(document.querySelectorAll(".js-mail"));
   function mailHref(a) { return "mailto:" + EM + "?subject=" + encodeURIComponent(a.getAttribute(lang === "cs" ? "data-subj-cs" : "data-subj-sk") || ""); }
   var bsk = document.getElementById("b-sk"), bcs = document.getElementById("b-cs");
@@ -522,6 +524,7 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
     lang = l;
     txt.forEach(function (e) { e.innerHTML = e.getAttribute(l === "cs" ? "data-cs" : "data-sk"); });
     aria.forEach(function (e) { e.setAttribute("aria-label", e.getAttribute(l === "cs" ? "data-cs-aria" : "data-sk-aria")); });
+    alts.forEach(function (e) { e.setAttribute("alt", e.getAttribute(l === "cs" ? "data-cs-alt" : "data-sk-alt")); });
     mails.forEach(function (a) { a.href = mailHref(a); });
     root.lang = l === "cs" ? "cs" : "sk";
     document.title = root.getAttribute(l === "cs" ? "data-t-cs" : "data-t-sk") || document.title;

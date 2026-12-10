@@ -265,6 +265,19 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
 .ncs-drag svg { width: 16px; height: 16px; }
 @media (min-width: 900px) { .ncs-leg { left: 22px; top: 20px; } .ncs-drag { right: 22px; bottom: 18px; } }
 
+/* real work: setups from Fusion */
+.c-prax { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); align-items: start; }
+.c-prax > li { --ch: 16px; display: flex; flex-direction: column; background: var(--p1);
+  clip-path: polygon(var(--ch) 0, 100% 0, 100% calc(100% - var(--ch)), calc(100% - var(--ch)) 100%, 0 100%, 0 var(--ch)); }
+.c-prax .shots { display: grid; gap: 2px; background: #fff; }
+.c-prax figure { position: relative; margin: 0; }
+.c-prax img { display: block; width: 100%; height: auto; }
+.c-prax figcaption { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 5px 9px; border-radius: 4px; background: rgba(27,31,37,.88); color: var(--text); font-size: 13px; font-weight: 600; line-height: 1.35; }
+.c-prax .txt { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 26px; }
+.c-prax h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; font-stretch: 110%; line-height: 1.12; }
+.c-prax p { color: var(--soft); font-size: 16px; line-height: 1.6; }
+.c-prax .chips { margin-top: 4px; }
+
 /* shared: header with window switch, form topic chips */
 .top { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "brand . right" "win win win"; align-items: center; gap: 12px 14px; padding: 14px 0 6px; }
 .top .brand { grid-area: brand; white-space: nowrap; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
@@ -311,6 +324,7 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
     <a href="/web/"><i></i><span data-cs="Weby a aplikace">Weby a aplikácie</span></a>
   </nav>
   <div class="top-r">
+    <a class="lnk" href="#prax">Z praxe</a>
     <a class="lnk" href="#postup" data-cs="Jak to probíhá">Ako to prebieha</a>
     <a class="lnk" href="#skusenosti" data-cs="Zkušenosti">Skúsenosti</a>
     <span class="lang" role="group" aria-label="Jazyk" data-cs-aria="Jazyk"><button type="button" id="b-sk" aria-pressed="true">SK</button><button type="button" id="b-cs" aria-pressed="false">CZ</button></span>
@@ -448,6 +462,17 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
   </dl>
 </section>
 
+<section class="c-sec" id="prax">
+  <div class="c-head rv">
+    <h2 data-cs="Z&nbsp;praxe">Z&nbsp;praxe</h2>
+    <p class="c-intro" data-cs="Dva díly z&nbsp;mé praxe. Obrázky jsou z&nbsp;mých projektů ve Fusionu, s&nbsp;upnutím tak, jak šly na stroj.">Dva dielce z&nbsp;mojej praxe. Obrázky sú z&nbsp;mojich projektov vo Fusione, s&nbsp;upnutím tak, ako išli na stroj.</p>
+  </div>
+  <ul class="c-prax">
+    <li class="rv" style="--d:0.00s"><div class="shots"><figure><img src="/img/prax-bocnica-upnutie1.webp" alt="Upnutie 1: kus zhora na štyroch zverákoch" data-cs-alt="Upnutí 1: kus shora na čtyřech svěrácích" width="1200" height="634" loading="lazy" decoding="async"><figcaption data-cs="Upnutí 1: kus shora na čtyřech svěrácích">Upnutie 1: kus zhora na štyroch zverákoch</figcaption></figure><figure><img src="/img/prax-bocnica-upnutie2.webp" alt="Upnutie 2: kus otočený, nula G54 na hotovom čele" data-cs-alt="Upnutí 2: kus otočený, nula G54 na hotovém čele" width="1200" height="698" loading="lazy" decoding="async"><figcaption data-cs="Upnutí 2: kus otočený, nula G54 na hotovém čele">Upnutie 2: kus otočený, nula G54 na hotovom čele</figcaption></figure></div><div class="txt"><h3 data-cs="Bočnice 1475 × 300 mm">Bočnica 1475 × 300 mm</h3><p data-cs="Tři upnutí na čtyřech svěrácích: v&nbsp;prvním 40 operací, ve druhém 33. Druhé upnutí trvá podle Fusionu asi 59 minut a&nbsp;výřez U&nbsp;se dokončuje ve třetím.">Tri upnutia na štyroch zverákoch: v&nbsp;prvom 40 operácií, v&nbsp;druhom 33. Druhé upnutie trvá podľa Fusionu asi 59 minút a&nbsp;výrez U&nbsp;sa dokončuje v&nbsp;treťom.</p><ul class="chips"><li data-cs="Fanuc">Fanuc</li><li data-cs="3 upnutí">3 upnutia</li><li data-cs="73 operací">73 operácií</li></ul></div></li>
+    <li class="rv" style="--d:0.08s"><div class="shots"><figure><img src="/img/prax-lista-fanuc.webp" alt="Fanuc: lišta na štyroch zverákoch" data-cs-alt="Fanuc: lišta na čtyřech svěrácích" width="1200" height="734" loading="lazy" decoding="async"><figcaption data-cs="Fanuc: lišta na čtyřech svěrácích">Fanuc: lišta na štyroch zverákoch</figcaption></figure><figure><img src="/img/prax-lista-wft13.webp" alt="Horizontka WFT 13: lišta upnutá na dvoch kockách" data-cs-alt="Horizontka WFT 13: lišta upnutá na dvou kostkách" width="1200" height="561" loading="lazy" decoding="async"><figcaption data-cs="Horizontka WFT 13: lišta upnutá na dvou kostkách">Horizontka WFT 13: lišta upnutá na dvoch kockách</figcaption></figure></div><div class="txt"><h3 data-cs="Lišta 1360 × 100 × 30 mm">Lišta 1360 × 100 × 30 mm</h3><p data-cs="Jeden díl, dva stroje. Vršek frézuji na Fanucu na čtyřech svěrácích, závity M16 v&nbsp;čelech a&nbsp;boční díry dělá horizontka WFT 13 s&nbsp;otočením stolu o&nbsp;90° a&nbsp;270°.">Jeden dielec, dva stroje. Vrch frézujem na Fanucu na štyroch zverákoch, závity M16 v&nbsp;čelách a&nbsp;bočné diery robí horizontka WFT 13 s&nbsp;otočením stola o&nbsp;90° a&nbsp;270°.</p><ul class="chips"><li data-cs="Fanuc">Fanuc</li><li data-cs="Heidenhain TNC 640">Heidenhain TNC 640</li><li data-cs="Otočný stůl B">Otočný stôl B</li></ul></div></li>
+  </ul>
+</section>
+
 <section class="c-sec" id="postup">
   <div class="c-split">
     <div class="c-head rv">
@@ -510,11 +535,6 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
       </dl>
     </div>
   </div>
-  <h3 class="c-sub" data-cs="Z&nbsp;praxe">Z&nbsp;praxe</h3>
-  <ul class="c-cases">
-      <li class="rv" style="--d:0.00s"><h3 data-cs="Bočnice, téměř 1,5 metru">Bočnica, takmer 1,5 metra</h3><p data-cs="Tři upnutí na svěrácích: v&nbsp;prvním 40 operací, ve druhém 33. Druhé upnutí trvá podle Fusionu asi 59 minut a&nbsp;výřez U&nbsp;se dokončuje ve třetím.">Tri upnutia na zverákoch: v&nbsp;prvom 40 operácií, v&nbsp;druhom 33. Druhé upnutie trvá podľa Fusionu asi 59 minút a&nbsp;výrez U&nbsp;sa dokončuje v&nbsp;treťom.</p><ul class="chips"><li data-cs="Fanuc">Fanuc</li><li data-cs="3 upnutí">3 upnutia</li><li data-cs="73 operací">73 operácií</li></ul></li>
-      <li class="rv" style="--d:0.08s"><h3 data-cs="Lišta 1360 × 100 × 30 mm">Lišta 1360 × 100 × 30 mm</h3><p data-cs="Jeden díl, dva stroje. Vršek frézuji na Fanucu na čtyřech svěrácích, závity M16 v&nbsp;čelech a&nbsp;boční díry dělá horizontka WFT 13 s&nbsp;otočením stolu o&nbsp;90° a&nbsp;270°.">Jeden dielec, dva stroje. Vrch frézujem na Fanucu na štyroch zverákoch, závity M16 v&nbsp;čelách a&nbsp;bočné diery robí horizontka WFT 13 s&nbsp;otočením stola o&nbsp;90° a&nbsp;270°.</p><ul class="chips"><li data-cs="Fanuc">Fanuc</li><li data-cs="Heidenhain">Heidenhain</li><li data-cs="Otočný stůl B">Otočný stôl B</li></ul></li>
-  </ul>
 </section>
 
 <section class="c-cta-sec" id="kontakt">
@@ -582,6 +602,8 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
   txt.forEach(function (e) { e.setAttribute("data-sk", e.innerHTML); });
   var aria = [].slice.call(document.querySelectorAll("[data-cs-aria]"));
   aria.forEach(function (e) { e.setAttribute("data-sk-aria", e.getAttribute("aria-label")); });
+  var alts = [].slice.call(document.querySelectorAll("[data-cs-alt]"));
+  alts.forEach(function (e) { e.setAttribute("data-sk-alt", e.getAttribute("alt")); });
   var mails = [].slice.call(document.querySelectorAll(".js-mail"));
   function mailHref(a) { return "mailto:" + EM + "?subject=" + encodeURIComponent(a.getAttribute(lang === "cs" ? "data-subj-cs" : "data-subj-sk") || ""); }
   var bsk = document.getElementById("b-sk"), bcs = document.getElementById("b-cs");
@@ -589,6 +611,7 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
     lang = l;
     txt.forEach(function (e) { e.innerHTML = e.getAttribute(l === "cs" ? "data-cs" : "data-sk"); });
     aria.forEach(function (e) { e.setAttribute("aria-label", e.getAttribute(l === "cs" ? "data-cs-aria" : "data-sk-aria")); });
+    alts.forEach(function (e) { e.setAttribute("alt", e.getAttribute(l === "cs" ? "data-cs-alt" : "data-sk-alt")); });
     mails.forEach(function (a) { a.href = mailHref(a); });
     root.lang = l === "cs" ? "cs" : "sk";
     document.title = root.getAttribute(l === "cs" ? "data-t-cs" : "data-t-sk") || document.title;
