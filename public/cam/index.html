@@ -622,7 +622,7 @@ html.inapp .rv { opacity: 1; transform: none; transition: none; }
   [].forEach.call(svg.querySelectorAll(".hole"), function (h) { holes[h.getAttribute("data-i")] = h; });
   [].forEach.call(svg.querySelectorAll(".thr"), function (h) { thr[h.getAttribute("data-i")] = h; });
   var L = tp.getTotalLength(), LH = 22, pos = { x: 30, y: 300 }, frac = 0, idx = 0, off = 0, timer, raf, running = false;
-  var still = !("IntersectionObserver" in window) || document.documentElement.classList.contains("inapp") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var still = !("IntersectionObserver" in window) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   function each(o, f) { for (var k in o) f(o[k]); }
   function setTool(x, y) { pos.x = x; pos.y = y; tool.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")"); }
   function setFrac(f) { frac = f; tp.style.strokeDashoffset = (L * (1 - f)).toFixed(1); }
