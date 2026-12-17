@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="sk" data-t-sk="Podmienky spolupráce – CAM programovanie | Jakub Knap" data-t-cs="Podmínky spolupráce – CAM programování | Jakub Knap" data-topic="cnc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Podmienky spolupráce – CAM programovanie | Jakub Knap</title>
+<meta name="description" content="Podmienky spolupráce pri CAM programovaní CNC: podklady, odovzdanie NC programu, overenie pred prvým kusom, zmeny programu, reklamácia a náhrada škody.">
+<meta name="theme-color" content="#1B1F25">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1633'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='30' fill='%236F9BFF'%3EJK%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://jakub-knap.vercel.app/cam/podmienky/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="Jakub Knap">
+<meta property="og:url" content="https://jakub-knap.vercel.app/cam/podmienky/">
+<meta property="og:title" content="Podmienky spolupráce – CAM programovanie">
+<meta property="og:description" content="Podmienky spolupráce pri CAM programovaní CNC: podklady, odovzdanie NC programu, overenie pred prvým kusom, zmeny programu, reklamácia a náhrada škody.">
+<meta property="og:image" content="https://jakub-knap.vercel.app/og-cam.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1B1F25; --p1: #232931; --p2: #2C333D; --line: #353D48; --text: #F1F3F5; --soft: #C6CDD6; --muted: #97A1AD;
+  --yel: #FFC629; --yel-2: #FFD866; --accent: #FFC629;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --win-bg: rgba(255,255,255,.03); --win-line: #3A434F; --win-tx: var(--soft); --win-act: var(--yel); --win-act-tx: #1B1F25; --bg-on-text: #1B1F25;
+  --ch: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.55 var(--sans); overflow-x: clip; }
+a { color: var(--yel); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--yel); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 700px) { .wrap { padding: 0 40px; } }
+@media (min-width: 1320px) { .wrap { padding: 0; } }
+.chf { clip-path: polygon(var(--ch) 0, 100% 0, 100% calc(100% - var(--ch)), calc(100% - var(--ch)) 100%, 0 100%, 0 var(--ch)); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.cbtn { --ch: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; font: 700 16.5px/1 var(--sans); font-stretch: 105%; text-decoration: none; cursor: pointer;
+  clip-path: polygon(var(--ch) 0, 100% 0, 100% calc(100% - var(--ch)), calc(100% - var(--ch)) 100%, 0 100%, 0 var(--ch)); transition: background .2s, color .2s; }
+.cbtn-p { background: var(--yel); color: #1B1F25; }
+.cbtn-p:hover { background: var(--yel-2); color: #1B1F25; }
+.cbtn-s { background: var(--p2); color: var(--text); }
+.cbtn-s:hover { background: #38414D; color: var(--text); }
+.cbtn svg { width: 18px; height: 18px; flex: none; }
+
+/* header (same as the CAM page) */
+.top { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "brand . right" "win win win"; align-items: center; gap: 12px 14px; padding: 14px 0 6px; }
+.top .brand { grid-area: brand; white-space: nowrap; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+.top-r { grid-area: right; display: flex; align-items: center; gap: 12px; }
+.win { grid-area: win; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line);
+  --ch: 10px; clip-path: polygon(var(--ch) 0, 100% 0, 100% calc(100% - var(--ch)), calc(100% - var(--ch)) 100%, 0 100%, 0 var(--ch)); }
+.win a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 14px; color: var(--win-tx); font-weight: 600; font-size: 15px; line-height: 1.1; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+.win a:hover { color: var(--text); background: rgba(255,255,255,.05); }
+.win a[aria-current] { background: var(--win-act); color: var(--win-act-tx); --ch: 8px; clip-path: polygon(var(--ch) 0, 100% 0, 100% calc(100% - var(--ch)), calc(100% - var(--ch)) 100%, 0 100%, 0 var(--ch)); }
+.win i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .6; flex: none; }
+.win a[aria-current] i { opacity: 1; }
+.lang { display: inline-flex; padding: 3px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--win-line); }
+.lang button { min-width: 38px; min-height: 38px; padding: 0 10px; border: 0; border-radius: 99px; background: transparent; color: var(--muted); font: 700 13px/1 var(--sans); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--text); color: var(--bg-on-text); }
+.top .hbtn { min-height: 44px; padding: 0 16px; font-size: 15px; white-space: nowrap; }
+@media (max-width: 440px) {
+  .top .hbtn { padding: 0 13px; font-size: 14px; } .top-r { gap: 8px; }
+  .win a { padding: 0 6px; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .win i { display: none; }
+}
+@media (max-width: 370px) { .top .brand { font-size: 17px; } .lang button { min-width: 34px; padding: 0 8px; } }
+@media (min-width: 900px) {
+  .top { grid-template-columns: auto auto 1fr auto; grid-template-areas: "brand win . right"; gap: 28px; padding: 24px 0; }
+  .top .brand { font-size: 22px; }
+  .top .hbtn { min-height: 50px; padding: 0 22px; font-size: 16px; }
+}
+
+/* title */
+.t-head { padding: 30px 0 40px; display: grid; gap: 18px; }
+.t-back { justify-self: start; color: var(--soft); font-size: 15px; font-weight: 600; text-decoration: none; }
+.t-back:hover { color: var(--text); }
+.t-head h1 { font-weight: 800; font-stretch: 112%; font-size: clamp(40px, 6vw, 80px); line-height: .98; letter-spacing: -0.025em; }
+.t-lead { color: var(--soft); font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; max-width: 600px; }
+.t-head .cbtn { justify-self: start; margin-top: 6px; }
+@media (min-width: 1000px) { .t-head { padding: 40px 0 64px; } }
+
+/* layout */
+.t-grid { display: grid; gap: 40px; padding-bottom: 72px; }
+.side { display: none; }
+.toc { display: none; }
+@media (min-width: 1000px) {
+  .t-grid { grid-template-columns: 290px minmax(0, 1fr); gap: 80px; padding-bottom: 110px; }
+  .side { display: block; position: sticky; top: 28px; align-self: start; }
+  .toc { display: block; }
+}
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: grid; grid-template-columns: 30px minmax(0, 1fr); padding: 9px 0; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; font-weight: 500; line-height: 1.35; text-decoration: none; }
+.toc a:hover { color: var(--text); }
+.toc b { color: var(--yel); font-weight: 800; font-stretch: 110%; }
+
+/* summary */
+.sum { --ch: 16px; background: var(--p1); padding: 24px 24px 22px; margin-bottom: 40px; }
+@media (min-width: 700px) { .sum { padding: 30px 34px 28px; } .sum ul { grid-template-columns: 1fr 1fr; gap: 16px 32px; } }
+.sum h2 { font-size: 21px; font-weight: 800; font-stretch: 108%; margin-bottom: 14px; }
+.sum ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.sum li { position: relative; padding-left: 22px; color: var(--soft); font-size: 15.5px; line-height: 1.5; }
+.sum li::before { content: ""; position: absolute; left: 0; top: .52em; width: 9px; height: 9px; background: var(--yel); clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px); }
+.sum-n { margin-top: 16px !important; color: var(--muted); font-size: 13.5px; }
+
+/* articles */
+.body { min-width: 0; max-width: 760px; }
+.art { padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.sum + .art { border-top: 0; padding-top: 0; }
+.art h2 { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; font-stretch: 110%; line-height: 1.12; letter-spacing: -0.01em; }
+.art .an { flex: none; min-width: 1.1em; font-weight: 900; font-stretch: 125%; color: transparent; -webkit-text-stroke: 1.5px var(--yel); }
+.art p { display: grid; grid-template-columns: 46px minmax(0, 1fr); margin-top: 14px; color: var(--soft); font-size: 17px; line-height: 1.65; }
+.art .pn { color: var(--muted); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; padding-top: .12em; }
+.em { white-space: nowrap; color: var(--text); font-weight: 600; }
+
+/* checklist: a printed card at the machine */
+.chk { --ch: 18px; margin: 18px 0 6px 46px; background: #ECEEF0; color: #1D232B; padding: 20px 22px 22px;
+  clip-path: polygon(0 0, calc(100% - var(--ch)) 0, 100% var(--ch), 100% 100%, 0 100%); }
+.chk-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid #1D232B; }
+.chk-h b { line-height: 1.15; font-weight: 900; font-stretch: 118%; font-size: 20px; letter-spacing: -0.01em; }
+.chk-h span { flex: none; font-size: 12px; font-weight: 700; padding: 3px 8px; background: #1D232B; color: var(--yel); }
+.chk ol { list-style: none; margin: 0; padding: 0; }
+.chk li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-bottom: 1px solid #C5CAD0; font-size: 16px; line-height: 1.5; }
+.chk li:last-child { border-bottom: 0; padding-bottom: 0; }
+.chk li i { width: 20px; height: 20px; margin-top: 2px; border: 2px solid #1D232B; border-radius: 2px; }
+.chk li b { font-weight: 800; }
+@media (max-width: 599px) { .art p { grid-template-columns: 38px minmax(0, 1fr); } .chk { margin-left: 0; padding: 18px 16px 18px; } }
+
+footer { border-top: 1px solid var(--line); padding: 24px 0 30px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 15px; color: var(--muted); }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+footer nav a { color: var(--soft); font-weight: 500; }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--text); color: var(--bg); font-weight: 600; font-size: 15px; padding: 12px 18px; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.toast[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* print and PDF: plain black on white */
+.pr-only { display: none; }
+@media print {
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  :root { --text: #111; --soft: #222; --muted: #555; --line: #bbb; }
+  body { background: #fff; color: #111; font-size: 10.5pt; line-height: 1.5; }
+  .top, .t-back, .t-head .cbtn, .toc, footer, .toast { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .t-head { padding: 0 0 10pt; gap: 6pt; }
+  .t-head h1 { font-size: 26pt; }
+  .t-lead { font-size: 11pt; max-width: none; }
+  .pr-only { display: block; color: #444; font-size: 9.5pt; }
+  .t-grid { display: block; padding: 0; }
+  .side { display: none !important; }
+  .sum { background: none; border: 1px solid #999; clip-path: none; padding: 10pt 12pt; break-inside: avoid; }
+  .sum h2 { font-size: 12pt; margin-bottom: 6pt; }
+  .sum li { font-size: 10pt; color: #111; }
+  .sum li::before { background: #111; }
+  .body { max-width: none; }
+  .art { padding: 12pt 0 4pt; break-inside: auto; }
+  .sum + .art { border-top: 1px solid #bbb; padding-top: 12pt; }
+  .sum ul { grid-template-columns: 1fr 1fr; gap: 6pt 18pt; }
+  .sum { margin-bottom: 4pt; }
+  .art h2 { font-size: 13.5pt; break-after: avoid; }
+  .art .an { color: #111; -webkit-text-stroke: 0; }
+  .art p { font-size: 10.5pt; color: #111; margin-top: 6pt; grid-template-columns: 30pt minmax(0, 1fr); break-inside: avoid; }
+  .art .pn { font-size: 10pt; color: #444; }
+  .chk { margin: 8pt 0 4pt 30pt; background: none; border: 1.5px solid #111; clip-path: none; padding: 8pt 12pt; break-inside: avoid; }
+  .chk-h b { font-size: 12pt; }
+  .chk-h span { background: none; color: #111; border: 1px solid #111; }
+  .chk li { font-size: 10.5pt; padding: 5pt 0; }
+  .chk li i { width: 11pt; height: 11pt; }
+  .em { color: #111; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/">Jakub Knap</a>
+  <nav class="win" aria-label="Moja práca" data-cs-aria="Moje práce">
+    <a href="/cam/" aria-current="true"><i></i><span data-cs="CAM programování">CAM programovanie</span></a>
+    <a href="/web/"><i></i><span data-cs="Weby a aplikace">Weby a aplikácie</span></a>
+  </nav>
+  <div class="top-r">
+    <span class="lang" role="group" aria-label="Jazyk" data-cs-aria="Jazyk"><button type="button" id="b-sk" aria-pressed="true">SK</button><button type="button" id="b-cs" aria-pressed="false">CZ</button></span>
+    <a class="cbtn cbtn-p hbtn js-mail" href="/cam/#kontakt" data-subj-sk="Dopyt: CAM program" data-subj-cs="Poptávka: CAM program" data-cs="Poslat výkres">Poslať výkres</a>
+  </div>
+</header>
+
+<main>
+<div class="t-head">
+  <a class="t-back" href="/cam/" data-cs="← Zpět na CAM programování">← Späť na CAM programovanie</a>
+  <h1 data-cs="Podmínky spolupráce">Podmienky spolupráce</h1>
+  <p class="t-lead" data-cs="Pro CAM programování, NC programy, seřizovací listy a&amp;nbsp;postprocesory. Platné od 17.&amp;nbsp;12.&amp;nbsp;2026.">Pre CAM programovanie, NC programy, zoraďovacie listy a&nbsp;postprocesory. Platné od 17.&nbsp;12.&nbsp;2026.</p>
+  <p class="pr-only">Jakub Knap · jakub-knap.vercel.app/cam/podmienky/</p>
+  <a class="cbtn cbtn-s" href="/cam/podmienky/podmienky-spoluprace-jakub-knap.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-cs="Stáhnout PDF (slovensky)">Stiahnuť PDF</span></a>
+</div>
+
+<div class="t-grid">
+  <aside class="side">
+    <nav class="toc" aria-label="Obsah" data-cs-aria="Obsah"><ol><li><a href="#uvod"><b>1</b><span data-cs="Úvodní ustanovení">Úvodné ustanovenia</span></a></li><li><a href="#podklady"><b>2</b><span data-cs="Podklady od objednatele">Podklady od objednávateľa</span></a></li><li><a href="#odovzdanie"><b>3</b><span data-cs="Co předám">Čo odovzdám</span></a></li><li><a href="#overenie"><b>4</b><span data-cs="Ověření před prvním spuštěním">Overenie pred prvým spustením</span></a></li><li><a href="#zmeny"><b>5</b><span data-cs="Změny programu">Zmeny programu</span></a></li><li><a href="#vady"><b>6</b><span data-cs="Vady a&amp;nbsp;reklamace">Vady a reklamácia</span></a></li><li><a href="#skoda"><b>7</b><span data-cs="Náhrada škody">Náhrada škody</span></a></li><li><a href="#skusobna"><b>8</b><span data-cs="Bezplatná zkušební zakázka">Bezplatná skúšobná zákazka</span></a></li><li><a href="#dovernost"><b>9</b><span data-cs="Důvěrnost">Dôvernosť</span></a></li><li><a href="#zaver"><b>10</b><span data-cs="Závěrečná ustanovení">Záverečné ustanovenia</span></a></li></ol></nav>
+  </aside>
+  <div class="body">
+    <div class="sum chf"><h2 data-cs="Ve zkratce">V skratke</h2><ul><li><span data-cs="Program kontroluji simulací. Před prvním kusem ho na stroji ověří vaše obsluha (čl.&amp;nbsp;4).">Program kontrolujem simuláciou. Pred prvým kusom ho na stroji overí vaša obsluha (čl.&nbsp;4).</span></li><li><span data-cs="Odpovídám za program v&amp;nbsp;podobě, v&amp;nbsp;jaké jsem ho předal. Za pozdější úpravy jinou osobou ne (čl.&amp;nbsp;5).">Zodpovedám za program v&nbsp;podobe, v&nbsp;akej som ho odovzdal. Za neskoršie úpravy inou osobou nie (čl.&nbsp;5).</span></li><li><span data-cs="Chybu v&amp;nbsp;programu opravím zdarma. Náhrada škody je omezena cenou zakázky (čl.&amp;nbsp;6 a&amp;nbsp;7).">Chybu v&nbsp;programe opravím zadarmo. Náhrada škody je obmedzená cenou zákazky (čl.&nbsp;6 a&nbsp;7).</span></li><li><span data-cs="Vaše výkresy a&amp;nbsp;modely nikomu neposkytnu a&amp;nbsp;nezveřejním (čl.&amp;nbsp;9).">Vaše výkresy a&nbsp;modely nikomu neposkytnem a&nbsp;nezverejním (čl.&nbsp;9).</span></li></ul><p class="sum-n" data-cs="Shrnutí. Závazné je plné znění níže.">Zhrnutie. Záväzné je plné znenie nižšie.</p></div>
+<section class="art" id="uvod" aria-labelledby="h-uvod"><h2 id="h-uvod"><span class="an" aria-hidden="true">1</span><span><span class="vh" data-cs="Článek 1:">Článok 1:</span> <span data-cs="Úvodní ustanovení">Úvodné ustanovenia</span></span></h2><p><span class="pn">1.1</span><span data-cs="Tyto podmínky upravují spolupráci při CAM programování: tvorbu NC programů, seřizovacích listů, technologických postupů a&amp;nbsp;postprocesorů (dále jen „program“).">Tieto podmienky upravujú spoluprácu pri CAM programovaní: tvorbu NC programov, zoraďovacích listov, technologických postupov a&nbsp;postprocesorov (ďalej len „program“).</span></p><p><span class="pn">1.2</span><span data-cs="Dodavatelem je Jakub Knap, e-mail &lt;span class=&quot;em&quot;&gt;e-mail na webe&lt;/span&gt; (dále jen „dodavatel“). Objednatelem je firma nebo podnikatel, který si program objedná (dále jen „objednatel“).">Dodávateľom je Jakub Knap, e-mail <span class="em">e-mail na webe</span> (ďalej len „dodávateľ“). Objednávateľom je firma alebo podnikateľ, ktorý si program objedná (ďalej len „objednávateľ“).</span></p><p><span class="pn">1.3</span><span data-cs="Podmínky jsou součástí smlouvy, pokud na ně odkazuje nabídka nebo potvrzení objednávky. Ujednání v&amp;nbsp;nabídce nebo objednávce, která se od nich liší, mají přednost. Za písemnou formu se považuje i&amp;nbsp;e-mail.">Podmienky sú súčasťou zmluvy, ak na ne odkazuje ponuka alebo potvrdenie objednávky. Dojednania v&nbsp;ponuke alebo objednávke, ktoré sa od nich líšia, majú prednosť. Za písomnú formu sa považuje aj e-mail.</span></p><p><span class="pn">1.4</span><span data-cs="Podmínky jsou určeny pro podnikatele. Vztahy mezi stranami se řídí právem Slovenské republiky, zejména slovenským obchodním zákoníkem.">Podmienky sú určené pre podnikateľov. Vzťahy medzi stranami sa riadia právom Slovenskej republiky, najmä Obchodným zákonníkom.</span></p></section>
+<section class="art" id="podklady" aria-labelledby="h-podklady"><h2 id="h-podklady"><span class="an" aria-hidden="true">2</span><span><span class="vh" data-cs="Článek 2:">Článok 2:</span> <span data-cs="Podklady od objednatele">Podklady od objednávateľa</span></span></h2><p><span class="pn">2.1</span><span data-cs="Objednatel dodá 3D model, výkres s&amp;nbsp;tolerancemi, materiál a&amp;nbsp;rozměry polotovaru, typ stroje a&amp;nbsp;řízení, dostupné nástroje a&amp;nbsp;upínače. Pokud mám vytvořit postprocesor, dodá také vzorový program, který na stroji už běží.">Objednávateľ dodá 3D model, výkres s&nbsp;toleranciami, materiál a&nbsp;rozmery polotovaru, typ stroja a&nbsp;riadenia, dostupné nástroje a&nbsp;upínače. Ak mám vytvoriť postprocesor, dodá aj vzorový program, ktorý na stroji už beží.</span></p><p><span class="pn">2.2</span><span data-cs="Za správnost, úplnost a&amp;nbsp;aktuálnost podkladů odpovídá objednatel. Program vytvářím podle nich.">Za správnosť, úplnosť a&nbsp;aktuálnosť podkladov zodpovedá objednávateľ. Program vytváram podľa nich.</span></p><p><span class="pn">2.3</span><span data-cs="Pokud se model a&amp;nbsp;výkres liší nebo něco chybí, upozorním na to a&amp;nbsp;pokračuji až po odpovědi objednatele.">Ak sa model a&nbsp;výkres líšia alebo niečo chýba, upozorním na to a&nbsp;pokračujem až po odpovedi objednávateľa.</span></p></section>
+<section class="art" id="odovzdanie" aria-labelledby="h-odovzdanie"><h2 id="h-odovzdanie"><span class="an" aria-hidden="true">3</span><span><span class="vh" data-cs="Článek 3:">Článok 3:</span> <span data-cs="Co předám">Čo odovzdám</span></span></h2><p><span class="pn">3.1</span><span data-cs="NC program pro domluvený stroj a&amp;nbsp;řízení a&amp;nbsp;seřizovací list s&amp;nbsp;polotovarem, upnutím, nulovým bodem a&amp;nbsp;seznamem nástrojů. Pokud se tak domluvíme, také postprocesor.">NC program pre dohodnutý stroj a&nbsp;riadenie a&nbsp;zoraďovací list s&nbsp;polotovarom, upnutím, nulovým bodom a&nbsp;zoznamom nástrojov. Ak sa tak dohodneme, aj postprocesor.</span></p><p><span class="pn">3.2</span><span data-cs="Dráhy nástrojů kontroluji simulací v&amp;nbsp;CAM systému. Simulace vychází z&amp;nbsp;podkladů, modelů nástrojů a&amp;nbsp;upnutí a&amp;nbsp;nenahrazuje ověření na skutečném stroji.">Dráhy nástrojov kontrolujem simuláciou v&nbsp;CAM systéme. Simulácia vychádza z&nbsp;podkladov, modelov nástrojov a&nbsp;upnutia a&nbsp;nenahrádza overenie na skutočnom stroji.</span></p><p><span class="pn">3.3</span><span data-cs="Každý program má v&amp;nbsp;hlavičce číslo verze a&amp;nbsp;datum předání. Kopii každé předané verze si archivuji.">Každý program má v&nbsp;hlavičke číslo verzie a&nbsp;dátum odovzdania. Kópiu každej odovzdanej verzie si archivujem.</span></p></section>
+<section class="art" id="overenie" aria-labelledby="h-overenie"><h2 id="h-overenie"><span class="an" aria-hidden="true">4</span><span><span class="vh" data-cs="Článek 4:">Článok 4:</span> <span data-cs="Ověření před prvním spuštěním">Overenie pred prvým spustením</span></span></h2><p><span class="pn">4.1</span><span data-cs="Program spouští objednatel. Za obsluhu stroje, jeho nastavení a&amp;nbsp;bezpečnost práce odpovídá objednatel.">Program spúšťa objednávateľ. Za obsluhu stroja, jeho nastavenie a&nbsp;bezpečnosť práce zodpovedá objednávateľ.</span></p><p><span class="pn">4.2</span><span data-cs="Před prvním spuštěním nového nebo změněného programu objednatel zajistí, že obsluha:">Pred prvým spustením nového alebo zmeneného programu objednávateľ zabezpečí, že obsluha:</span></p><div class="chk"><div class="chk-h"><b data-cs="Kontrola před prvním kusem">Kontrola pred prvým kusom</b><span>čl. 4.2</span></div><ol><li><i aria-hidden="true"></i><span><b>a)</b> <span data-cs="porovná program a&amp;nbsp;seřizovací list se strojem, polotovarem, upnutím a&amp;nbsp;nástroji,">porovná program a&nbsp;zoraďovací list so strojom, polotovarom, upnutím a&nbsp;nástrojmi,</span></span></li><li><i aria-hidden="true"></i><span><b>b)</b> <span data-cs="nastaví a&amp;nbsp;zkontroluje nulové body (G54 a&amp;nbsp;další) podle seřizovacího listu,">nastaví a&nbsp;skontroluje nulové body (G54 a&nbsp;ďalšie) podľa zoraďovacieho listu,</span></span></li><li><i aria-hidden="true"></i><span><b>c)</b> <span data-cs="zkontroluje čísla nástrojů, délkové a&amp;nbsp;poloměrové korekce a&amp;nbsp;stav nástrojů,">skontroluje čísla nástrojov, dĺžkové a&nbsp;polomerové korekcie a&nbsp;stav nástrojov,</span></span></li><li><i aria-hidden="true"></i><span><b>d)</b> <span data-cs="projde program v&amp;nbsp;grafice řízení, pokud ji stroj má,">prejde program v&nbsp;grafike riadenia, ak ju stroj má,</span></span></li><li><i aria-hidden="true"></i><span><b>e)</b> <span data-cs="první kus spustí po blocích, se sníženým rychloposuvem a&amp;nbsp;posuvem a&amp;nbsp;sleduje zbývající dráhu, hlavně při prvním přiblížení každého nástroje ke kusu,">prvý kus spustí po blokoch, so zníženým rýchloposuvom a&nbsp;posuvom a&nbsp;sleduje zostávajúcu dráhu, najmä pri prvom priblížení každého nástroja ku kusu,</span></span></li><li><i aria-hidden="true"></i><span><b>f)</b> <span data-cs="u nového postprocesoru nebo stroje ověří první program se zvýšenou opatrností.">pri novom postprocesore alebo stroji overí prvý program so zvýšenou opatrnosťou.</span></span></li></ol></div><p><span class="pn">4.3</span><span data-cs="Pokud obsluha zjistí nesrovnalost, program nespouští a&amp;nbsp;dá mi vědět. Opravu udělám zdarma.">Ak obsluha zistí nezrovnalosť, program nespúšťa a&nbsp;dá mi vedieť. Opravu urobím bezplatne.</span></p><p><span class="pn">4.4</span><span data-cs="Za škodu, která vznikla proto, že se tento postup nedodržel, dodavatel neodpovídá.">Za škodu, ktorá vznikla preto, že sa tento postup nedodržal, dodávateľ nezodpovedá.</span></p></section>
+<section class="art" id="zmeny" aria-labelledby="h-zmeny"><h2 id="h-zmeny"><span class="an" aria-hidden="true">5</span><span><span class="vh" data-cs="Článek 5:">Článok 5:</span> <span data-cs="Změny programu">Zmeny programu</span></span></h2><p><span class="pn">5.1</span><span data-cs="Dodavatel odpovídá za program v&amp;nbsp;podobě, v&amp;nbsp;jaké ho předal.">Dodávateľ zodpovedá za program v&nbsp;podobe, v&nbsp;akej ho odovzdal.</span></p><p><span class="pn">5.2</span><span data-cs="Objednatel může program používat a&amp;nbsp;upravovat pro vlastní výrobu. Úpravy dělá na vlastní odpovědnost.">Objednávateľ môže program používať a&nbsp;upravovať pre vlastnú výrobu. Úpravy robí na vlastnú zodpovednosť.</span></p><p><span class="pn">5.3</span><span data-cs="Dodavatel neodpovídá za následky, pokud byl program upraven jinou osobou, i&amp;nbsp;přímo na stroji, nebo pokud byl použit na jiném stroji, s&amp;nbsp;jiným postprocesorem, polotovarem, nástroji nebo upnutím, než bylo domluveno.">Dodávateľ nezodpovedá za následky, ak bol program upravený inou osobou, aj priamo na stroji, alebo ak bol použitý na inom stroji, s&nbsp;iným postprocesorom, polotovarom, nástrojmi alebo upnutím, než bolo dohodnuté.</span></p><p><span class="pn">5.4</span><span data-cs="Při reklamaci nebo škodní události objednatel poskytne program přesně v&amp;nbsp;podobě, v&amp;nbsp;jaké byl na stroji spuštěn (zálohu z&amp;nbsp;řízení), a&amp;nbsp;pokud je to možné, také hlášení alarmů a&amp;nbsp;tabulku korekcí. Porovnám ho s&amp;nbsp;archivovanou verzí.">Pri reklamácii alebo škodovej udalosti objednávateľ poskytne program presne v&nbsp;podobe, v&nbsp;akej bol na stroji spustený (zálohu z&nbsp;riadenia), a&nbsp;ak je to možné, aj hlásenia alarmov a&nbsp;tabuľku korekcií. Porovnám ho s&nbsp;archivovanou verziou.</span></p></section>
+<section class="art" id="vady" aria-labelledby="h-vady"><h2 id="h-vady"><span class="an" aria-hidden="true">6</span><span><span class="vh" data-cs="Článek 6:">Článok 6:</span> <span data-cs="Vady a&amp;nbsp;reklamace">Vady a reklamácia</span></span></h2><p><span class="pn">6.1</span><span data-cs="Vadou je zejména chybná dráha nástroje, rozměr mimo výkres při správném nastavení stroje nebo chyba postprocesoru.">Vadou je najmä chybná dráha nástroja, rozmer mimo výkresu pri správnom nastavení stroja alebo chyba postprocesora.</span></p><p><span class="pn">6.2</span><span data-cs="Vadu objednatel oznámí e-mailem bez zbytečného odkladu po jejím zjištění, s&amp;nbsp;popisem, fotografiemi a&amp;nbsp;číslem verze programu.">Vadu objednávateľ oznámi e-mailom bez zbytočného odkladu po jej zistení, s&nbsp;popisom, fotografiami a&nbsp;číslom verzie programu.</span></p><p><span class="pn">6.3</span><span data-cs="Vadu odstraním zdarma opravou programu, a&amp;nbsp;to co nejdříve.">Vadu odstránim bezplatne opravou programu, a&nbsp;to čo najskôr.</span></p><p><span class="pn">6.4</span><span data-cs="Vady, které šlo zjistit kontrolou podle čl.&amp;nbsp;4, je třeba oznámit před zahájením sériové výroby.">Vady, ktoré sa dali zistiť kontrolou podľa čl.&nbsp;4, treba oznámiť pred začatím sériovej výroby.</span></p></section>
+<section class="art" id="skoda" aria-labelledby="h-skoda"><h2 id="h-skoda"><span class="an" aria-hidden="true">7</span><span><span class="vh" data-cs="Článek 7:">Článok 7:</span> <span data-cs="Náhrada škody">Náhrada škody</span></span></h2><p><span class="pn">7.1</span><span data-cs="Dodavatel odpovídá za škodu podle slovenského obchodního zákoníku.">Dodávateľ zodpovedá za škodu podľa Obchodného zákonníka.</span></p><p><span class="pn">7.2</span><span data-cs="Strany se dohodly, že celková předvídatelná škoda podle §&amp;nbsp;379 slovenského obchodního zákoníku, která může vzniknout porušením povinností dodavatele u&amp;nbsp;jedné zakázky, včetně ušlého zisku, nepřesahuje cenu této zakázky bez DPH. U&amp;nbsp;bezplatné zakázky je to 100&amp;nbsp;€.">Strany sa dohodli, že celková predvídateľná škoda podľa §&nbsp;379 Obchodného zákonníka, ktorá môže vzniknúť porušením povinností dodávateľa pri jednej zákazke, vrátane ušlého zisku, nepresahuje cenu tejto zákazky bez DPH. Pri bezplatnej zákazke je to 100&nbsp;€.</span></p><p><span class="pn">7.3</span><span data-cs="Dodavatel neodpovídá za škodu způsobenou nesprávnými nebo neúplnými podklady, nedodržením čl.&amp;nbsp;4, změnou nebo jiným použitím programu podle bodu 5.3, nesprávným nastavením stroje, korekcí, nulových bodů nebo upnutí, technickým stavem stroje, nástrojů a&amp;nbsp;upínačů ani jednáním třetích osob.">Dodávateľ nezodpovedá za škodu spôsobenú nesprávnymi alebo neúplnými podkladmi, nedodržaním čl.&nbsp;4, zmenou alebo iným použitím programu podľa bodu 5.3, nesprávnym nastavením stroja, korekcií, nulových bodov alebo upnutia, technickým stavom stroja, nástrojov a&nbsp;upínačov ani konaním tretích osôb.</span></p><p><span class="pn">7.4</span><span data-cs="Omezení podle bodu 7.2 se nevztahuje na škodu způsobenou úmyslně ani na újmu na zdraví.">Obmedzenie podľa bodu 7.2 sa nevzťahuje na škodu spôsobenú úmyselne ani na ujmu na zdraví.</span></p></section>
+<section class="art" id="skusobna" aria-labelledby="h-skusobna"><h2 id="h-skusobna"><span class="an" aria-hidden="true">8</span><span><span class="vh" data-cs="Článek 8:">Článok 8:</span> <span data-cs="Bezplatná zkušební zakázka">Bezplatná skúšobná zákazka</span></span></h2><p><span class="pn">8.1</span><span data-cs="První jednoduchý díl mohu naprogramovat zdarma, abyste si ověřili, jak pracuji. Platí pro něj tyto podmínky včetně ověření podle čl.&amp;nbsp;4.">Prvý jednoduchý dielec môžem naprogramovať zadarmo, aby ste si overili, ako pracujem. Platia preň tieto podmienky vrátane overenia podľa čl.&nbsp;4.</span></p></section>
+<section class="art" id="dovernost" aria-labelledby="h-dovernost"><h2 id="h-dovernost"><span class="an" aria-hidden="true">9</span><span><span class="vh" data-cs="Článek 9:">Článok 9:</span> <span data-cs="Důvěrnost">Dôvernosť</span></span></h2><p><span class="pn">9.1</span><span data-cs="Výkresy, modely a&amp;nbsp;programy objednatele použiji jen pro danou zakázku. Neposkytnu je třetím osobám a&amp;nbsp;nezveřejním je.">Výkresy, modely a&nbsp;programy objednávateľa použijem len na danú zákazku. Neposkytnem ich tretím osobám a&nbsp;nezverejním ich.</span></p><p><span class="pn">9.2</span><span data-cs="V portfoliu ukazuji jen práce, s&amp;nbsp;jejichž zveřejněním objednatel souhlasí.">Na portfóliu ukazujem len práce, s&nbsp;ktorých zverejnením objednávateľ súhlasí.</span></p><p><span class="pn">9.3</span><span data-cs="Podklady uchovávám po dobu potřebnou pro zakázku a&amp;nbsp;řešení reklamací.">Podklady uchovávam po dobu potrebnú na zákazku a&nbsp;riešenie reklamácií.</span></p></section>
+<section class="art" id="zaver" aria-labelledby="h-zaver"><h2 id="h-zaver"><span class="an" aria-hidden="true">10</span><span><span class="vh" data-cs="Článek 10:">Článok 10:</span> <span data-cs="Závěrečná ustanovení">Záverečné ustanovenia</span></span></h2><p><span class="pn">10.1</span><span data-cs="Podmínky platí od 17.&amp;nbsp;12.&amp;nbsp;2026. Pro zakázku platí znění platné v&amp;nbsp;den potvrzení objednávky.">Podmienky platia od 17.&nbsp;12.&nbsp;2026. Pre zákazku platí znenie platné v&nbsp;deň potvrdenia objednávky.</span></p><p><span class="pn">10.2</span><span data-cs="Pokud by některé ustanovení bylo neplatné, ostatní zůstávají v&amp;nbsp;platnosti.">Ak by niektoré ustanovenie bolo neplatné, ostatné ostávajú v&nbsp;platnosti.</span></p><p><span class="pn">10.3</span><span data-cs="Podmínky jsou i&amp;nbsp;v&amp;nbsp;českém překladu. V&amp;nbsp;případě rozporu má přednost slovenské znění.">Podmienky sú aj v&nbsp;českom preklade. Pri rozpore má prednosť slovenské znenie.</span></p></section>
+  </div>
+</div>
+</main>
+
+<footer>
+  <span>© 2026 Jakub Knap</span>
+  <nav aria-label="Odkazy" data-cs-aria="Odkazy">
+    <a href="/cam/" data-cs="CAM programování">CAM programovanie</a>
+    <a href="/web/" data-cs="Weby a aplikace">Weby a aplikácie</a>
+    <a href="https://www.facebook.com/share/1FDtGiCJJ3/">Facebook</a>
+    <a href="https://www.linkedin.com/in/jakub-knap-ab189343b">LinkedIn</a>
+  </nav>
+</footer>
+</div>
+<script>
+(function () {
+  var EM = ["1jakub.knap1", "gmail.com"].join(String.fromCharCode(64));
+  [].forEach.call(document.querySelectorAll(".em"), function (e) { e.textContent = EM; });
+  var root = document.documentElement, lang = "sk";
+  var txt = [].slice.call(document.querySelectorAll("[data-cs]"));
+  txt.forEach(function (e) { e.setAttribute("data-sk", e.innerHTML); });
+  var aria = [].slice.call(document.querySelectorAll("[data-cs-aria]"));
+  aria.forEach(function (e) { e.setAttribute("data-sk-aria", e.getAttribute("aria-label")); });
+  var mails = [].slice.call(document.querySelectorAll(".js-mail"));
+  function mailHref(a) { return "mailto:" + EM + "?subject=" + encodeURIComponent(a.getAttribute(lang === "cs" ? "data-subj-cs" : "data-subj-sk") || ""); }
+  var bsk = document.getElementById("b-sk"), bcs = document.getElementById("b-cs");
+  function setLang(l) {
+    lang = l;
+    txt.forEach(function (e) { e.innerHTML = e.getAttribute(l === "cs" ? "data-cs" : "data-sk"); });
+    aria.forEach(function (e) { e.setAttribute("aria-label", e.getAttribute(l === "cs" ? "data-cs-aria" : "data-sk-aria")); });
+    [].forEach.call(document.querySelectorAll(".em"), function (e) { e.textContent = EM; });
+    mails.forEach(function (a) { a.href = mailHref(a); });
+    root.lang = l === "cs" ? "cs" : "sk";
+    document.title = root.getAttribute(l === "cs" ? "data-t-cs" : "data-t-sk") || document.title;
+    bsk.setAttribute("aria-pressed", l === "sk"); bcs.setAttribute("aria-pressed", l === "cs");
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+  bsk.onclick = function () { setLang("sk"); };
+  bcs.onclick = function () { setLang("cs"); };
+  mails.forEach(function (a) { a.href = mailHref(a); });
+  try { if (localStorage.getItem("lang") === "cs") setLang("cs"); } catch (e) {}
+})();
+</script>
+</body>
+</html>
